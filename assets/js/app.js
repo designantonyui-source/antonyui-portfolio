@@ -1,5 +1,5 @@
 /* =============================================================
-   ANTONY BOZHATARNYK — Portfolio shared JS
+   ANTON BOZHATARNYK — Portfolio shared JS
    -------------------------------------------------------------
    Loaded in <head> WITHOUT `defer` on purpose: the theme must be
    applied before first paint to avoid a flash of the wrong theme.
