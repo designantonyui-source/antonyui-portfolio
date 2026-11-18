@@ -4,3 +4,14 @@
 /work/crm-dashboard       /work/  301
 /work/crm-dashboard/      /work/  301
 /work/crm-dashboard.html  /work/  301
+
+# Retired portfolio routes
+/work/pharos /work/ 301
+/work/pharos/ /work/ 301
+/work/pharos.html /work/ 301
+/work/writewise /work/ 301
+/work/writewise/ /work/ 301
+/work/writewise.html /work/ 301
+/blog/2026-10-29-designing-a-quiet-ai-extension /blog/ 301
+/blog/2026-10-29-designing-a-quiet-ai-extension/ /blog/ 301
+/blog/2026-10-29-designing-a-quiet-ai-extension.html /blog/ 301
