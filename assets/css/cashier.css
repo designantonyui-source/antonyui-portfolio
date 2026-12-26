@@ -10289,7 +10289,7 @@ body.page-cashier,
   }
 
   .page-cashier .yb-desc {
-    min-height: 96px;
+    min-height: 0;
   }
 
   .page-cashier .yb-wrap--full .yb-desc {
