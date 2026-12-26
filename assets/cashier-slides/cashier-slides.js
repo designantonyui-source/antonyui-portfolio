@@ -24677,7 +24677,7 @@ function Jm({ spec: e, hostEl: t }) {
 	]);
 	let E = v * (e.id.startsWith("deposit-flow-") || e.id.startsWith("withdrawal-a-") || e.id === "activity-log-01" ? 532 : 556) / 375, D = e.hlPad, O = S ? e.hlRadius >= 999 ? Math.min(999, (S.height + D * 2) / 2) : e.hlRadius : 0;
 	return (0, _.useEffect)(() => {
-		t.setAttribute("aria-label", `${e.num} ${e.label}: ${e.title}. ${e.desc}`);
+		t.setAttribute("aria-label", `${e.label}: ${e.title}. ${e.desc}`);
 	}, [t, e]), /* @__PURE__ */ (0, X.jsxs)("div", {
 		ref: h,
 		className: "cs-card",
@@ -24690,10 +24690,10 @@ function Jm({ spec: e, hostEl: t }) {
 			className: "cs-head",
 			style: { color: u },
 			children: [
-				/* @__PURE__ */ (0, X.jsxs)("div", {
+				/* @__PURE__ */ (0, X.jsx)("div", {
 					className: "cs-kicker",
 					style: { color: l },
-					children: [/* @__PURE__ */ (0, X.jsx)("span", { children: e.num }), /* @__PURE__ */ (0, X.jsx)("span", { children: e.label.toUpperCase() })]
+					children: /* @__PURE__ */ (0, X.jsx)("span", { children: e.label.toUpperCase() })
 				}),
 				/* @__PURE__ */ (0, X.jsx)("h3", {
 					className: "cs-title",
