@@ -9805,18 +9805,14 @@ body.page-cashier,
 }
 
 .page-cashier .yb-checklist {
-  margin: 24px 0 0;
-  padding: 20px 0 0;
-  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  margin: 20px 0 0;
+  padding: 0;
+  border-top: 0;
   list-style: none;
   display: grid;
   gap: 10px;
   align-content: start;
   width: 100%;
-}
-
-[data-theme="dark"] .page-cashier .yb-checklist {
-  border-top-color: rgba(255, 255, 255, 0.1);
 }
 
 .page-cashier .yb-checklist li {
