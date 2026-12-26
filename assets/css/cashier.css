@@ -9518,6 +9518,9 @@ body.page-cashier,
 
   .page-cashier .cd-overview-pillars {
     gap: 12px;
+    scroll-padding-left: 18px;
+    padding: 2px 18px 8px;
+    margin: 0 -18px;
   }
 
   .page-cashier .cd-overview-card {
@@ -10323,7 +10326,8 @@ body.page-cashier,
     border-radius: 0;
     padding: 0;
     overflow: visible;
-    border: 0;
+    border: 0 !important;
+    box-shadow: none !important;
     background: transparent !important;
   }
 
@@ -10636,7 +10640,6 @@ body.page-cashier,
    03 MULTI-BRAND TOKEN SYSTEM (SIGNATURE WHITE CARDS + MICRO-DIAGRAMS)
    Mirrors 00 CONTEXT crisp white cards with floating micro-visuals.
    ========================================================================== */
-html:has(body.page-cashier),
 body.page-cashier {
   overflow-x: clip;
 }
@@ -11135,6 +11138,11 @@ body.page-cashier {
   text-decoration: none;
   overflow: hidden;
   transition: border-color 0.24s ease;
+}
+
+/* Equal card heights on desktop: both cards match the taller (Storybook) one */
+@media (min-width: 1025px) {
+  .page-cashier .ds-story-card { min-height: 319px; }
 }
 
 .page-cashier .ds-story-card::after {

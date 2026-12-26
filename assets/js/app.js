@@ -324,13 +324,15 @@
       syncCtrl();
     });
 
-    /* ---------- pointer drag-to-scroll for horizontal tracks ---------- */
+    /* ---------- pointer drag-to-scroll & touch fallback for horizontal tracks ---------- */
     // Native touch uses browser inertia via CSS `touch-action: pan-x pan-y`.
-    // For mouse/pen & desktop mobile-emulator dragging, map horizontal pointer drag
-    // to scrollLeft without triggering link clicks when the user dragged > 6px.
+    // For mouse/pen dragging, map horizontal pointer drag to scrollLeft.
+    // For mobile simulators / synthetic touch where native pan fails to move scrollLeft,
+    // activate an adaptive touch fallback without interfering with native mobile inertia.
     var DRAG_TRACK_SELECTOR = [
       '[data-carousel-track]',
       '[data-ys-track]',
+      '.rf-principles-carousel',
       '.cd-overview-pillars',
       '.cd-decisions-grid',
       '.ds-white-pillars',
@@ -344,6 +346,28 @@
       '.cd-tensions'
     ].join(', ');
 
+    function getTrackItemOffset(track, items, idx) {
+      if (!items.length) return 0;
+      var clamped = Math.max(0, Math.min(items.length - 1, idx));
+      var maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      var delta = items[clamped].getBoundingClientRect().left - items[0].getBoundingClientRect().left;
+      return Math.max(0, Math.min(maxScroll, Math.round(delta)));
+    }
+
+    function getClosestTrackItem(track, items) {
+      var left = track.scrollLeft;
+      var best = 0;
+      var bestDist = Infinity;
+      for (var i = 0; i < items.length; i++) {
+        var d = Math.abs(getTrackItemOffset(track, items, i) - left);
+        if (d < bestDist) {
+          bestDist = d;
+          best = i;
+        }
+      }
+      return best;
+    }
+
     each(DRAG_TRACK_SELECTOR, document, function (track) {
       if (track.dataset.dragWired === '1') return;
       track.dataset.dragWired = '1';
@@ -355,16 +379,19 @@
       var startX = 0;
       var startY = 0;
       var startLeft = 0;
+      var pointerKind = '';
+      var touchEventsActive = false;
 
       track.addEventListener('pointerdown', function (e) {
-        if (e.pointerType === 'touch') return;
-        if (e.button !== 0) return;
+        if (e.pointerType === 'touch' && touchEventsActive) return;
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
         if (track.scrollWidth <= track.clientWidth + 2) return;
         if (e.target && e.target.closest && e.target.closest('button, input, select, textarea, [data-proto-state]')) return;
 
         active = true;
         dragging = false;
         pointerId = e.pointerId;
+        pointerKind = e.pointerType || '';
         startX = e.clientX;
         startY = e.clientY;
         startLeft = track.scrollLeft;
@@ -372,11 +399,21 @@
 
       window.addEventListener('pointermove', function (e) {
         if (!active || e.pointerId !== pointerId) return;
+        if (pointerKind === 'touch' && touchEventsActive) {
+          active = false;
+          pointerId = null;
+          return;
+        }
         var dx = e.clientX - startX;
         var dy = e.clientY - startY;
         if (!dragging) {
-          if (Math.abs(dx) < 6) return;
+          if (Math.abs(dx) < (pointerKind === 'touch' ? 12 : 6)) return;
           if (Math.abs(dy) > Math.abs(dx)) {
+            active = false;
+            pointerId = null;
+            return;
+          }
+          if (pointerKind === 'touch' && Math.abs(track.scrollLeft - startLeft) >= 2) {
             active = false;
             pointerId = null;
             return;
@@ -410,6 +447,125 @@
         e.preventDefault();
         e.stopPropagation();
       }, true);
+
+      // Adaptive touch fallback (activates only if native horizontal scroll stays frozen)
+      var tMode = null; // 'pending' | 'native' | 'fallback' | 'vertical'
+      var tStartX = 0;
+      var tStartY = 0;
+      var tAnchorX = 0;
+      var tStartLeft = 0;
+      var tLastX = 0;
+      var tRaf = 0;
+      var tRestoreTimer = 0;
+
+      track.addEventListener('touchstart', function (e) {
+        touchEventsActive = true;
+        active = false;
+        pointerId = null;
+        if (!e.touches || e.touches.length !== 1) return;
+        if (track.scrollWidth <= track.clientWidth + 2) return;
+        if (e.target && e.target.closest && e.target.closest('button, input, select, textarea, [data-proto-state]')) return;
+        if (tRaf) { window.cancelAnimationFrame(tRaf); tRaf = 0; }
+        if (tRestoreTimer) { window.clearTimeout(tRestoreTimer); tRestoreTimer = 0; }
+
+        var t = e.touches[0];
+        tMode = 'pending';
+        tStartX = t.clientX;
+        tAnchorX = t.clientX;
+        tLastX = t.clientX;
+        tStartY = t.clientY;
+        tStartLeft = track.scrollLeft;
+      }, { passive: true });
+
+      track.addEventListener('touchmove', function (e) {
+        if (!tMode || tMode === 'native' || tMode === 'vertical') return;
+        if (!e.touches || e.touches.length !== 1) { tMode = null; return; }
+        var t = e.touches[0];
+        var dx = t.clientX - tStartX;
+        var dy = t.clientY - tStartY;
+        tLastX = t.clientX;
+
+        if (tMode === 'pending') {
+          if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx) * 1.15) {
+            tMode = 'vertical';
+            return;
+          }
+          if (Math.abs(dx) < 12) return;
+          if (Math.abs(track.scrollLeft - tStartLeft) >= 2) {
+            tMode = 'native';
+            return;
+          }
+          var maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+          var canMove = (dx < 0 && tStartLeft < maxScroll - 2) || (dx > 0 && tStartLeft > 2);
+          if (!canMove) {
+            tMode = 'native';
+            return;
+          }
+          tMode = 'fallback';
+          tAnchorX = t.clientX;
+          tStartLeft = track.scrollLeft;
+          track.style.scrollSnapType = 'none';
+          track.style.scrollBehavior = 'auto';
+        }
+
+        if (tMode === 'fallback') {
+          if (e.cancelable) e.preventDefault();
+          var maxLeft = Math.max(0, track.scrollWidth - track.clientWidth);
+          track.scrollLeft = Math.max(0, Math.min(maxLeft, tStartLeft - (t.clientX - tAnchorX)));
+        }
+      }, { passive: false });
+
+      function endTouchFallback() {
+        var wasFallback = tMode === 'fallback';
+        tMode = null;
+        if (!wasFallback) return;
+
+        suppressClick = true;
+        window.setTimeout(function () { suppressClick = false; }, 120);
+
+        var items = Array.prototype.slice.call(track.children);
+        var swipeDx = tLastX - tAnchorX;
+        var targetIdx = getClosestTrackItem(track, items);
+        if (Math.abs(swipeDx) > 36) {
+          var baseIdx = getClosestTrackItem(track, items);
+          if (swipeDx < 0 && baseIdx < items.length - 1 && getTrackItemOffset(track, items, baseIdx) <= track.scrollLeft + 4) {
+            targetIdx = baseIdx + 1;
+          } else if (swipeDx > 0 && baseIdx > 0 && getTrackItemOffset(track, items, baseIdx) >= track.scrollLeft - 4) {
+            targetIdx = baseIdx - 1;
+          }
+        }
+
+        var to = getTrackItemOffset(track, items, targetIdx);
+        var from = track.scrollLeft;
+        var dist = to - from;
+        if (Math.abs(dist) < 2) {
+          track.style.scrollSnapType = '';
+          track.style.scrollBehavior = '';
+          return;
+        }
+        var start = performance.now();
+        var dur = 260;
+        function step(now) {
+          var p = Math.min(1, (now - start) / dur);
+          var eased = 1 - Math.pow(1 - p, 3);
+          track.scrollLeft = from + dist * eased;
+          if (p < 1) {
+            tRaf = window.requestAnimationFrame(step);
+          } else {
+            tRaf = 0;
+            track.scrollLeft = to;
+            tRestoreTimer = window.setTimeout(function () {
+              tRestoreTimer = 0;
+              track.style.scrollSnapType = '';
+              track.style.scrollBehavior = '';
+            }, 40);
+          }
+        }
+        tRaf = window.requestAnimationFrame(step);
+      }
+
+      track.addEventListener('touchend', endTouchFallback, { passive: true });
+      track.addEventListener('touchcancel', endTouchFallback, { passive: true });
     });
 
     each('[data-bento-stage]', document, function (stage) {
