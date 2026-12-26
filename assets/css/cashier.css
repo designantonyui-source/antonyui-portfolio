@@ -9712,7 +9712,9 @@ body.page-cashier,
 .page-cashier .yb-visual[data-tone] {
   --yb-accent: var(--orange);
   background-color: var(--surface);
-  background-image: radial-gradient(58% 82% at 74% 58%, rgba(0, 110, 255, 0.065) 0%, rgba(96, 165, 250, 0.018) 50%, transparent 78%);
+  background-image:
+    radial-gradient(66% 92% at 6% 4%, rgba(0, 110, 255, 0.085) 0%, rgba(96, 165, 250, 0.028) 48%, transparent 76%),
+    radial-gradient(54% 78% at 74% 58%, rgba(0, 110, 255, 0.055) 0%, rgba(96, 165, 250, 0.015) 50%, transparent 78%);
 }
 
 [data-theme="dark"] .page-cashier .yb-stage,
@@ -9721,7 +9723,9 @@ body.page-cashier,
 [data-theme="dark"] .page-cashier .yb-visual[data-tone] {
   --yb-accent: var(--orange);
   background-color: var(--surface);
-  background-image: radial-gradient(58% 82% at 74% 58%, rgba(59, 130, 246, 0.13) 0%, rgba(96, 165, 250, 0.035) 50%, transparent 78%);
+  background-image:
+    radial-gradient(66% 92% at 6% 4%, rgba(59, 130, 246, 0.16) 0%, rgba(96, 165, 250, 0.045) 48%, transparent 78%),
+    radial-gradient(54% 78% at 74% 58%, rgba(59, 130, 246, 0.11) 0%, rgba(96, 165, 250, 0.03) 50%, transparent 78%);
 }
 
 .page-cashier .yb-split {
@@ -10102,20 +10106,26 @@ body.page-cashier,
   overflow: hidden;
   border: 1px solid var(--border);
   background-color: var(--surface);
-  background-image: radial-gradient(75% 75% at 50% 50%, rgba(0, 110, 255, 0.065) 0%, rgba(96, 165, 250, 0.018) 50%, transparent 78%);
+  background-image:
+    radial-gradient(88% 72% at 6% 0%, rgba(0, 110, 255, 0.08) 0%, rgba(96, 165, 250, 0.025) 46%, transparent 74%),
+    radial-gradient(64% 68% at 52% 54%, rgba(0, 110, 255, 0.05) 0%, rgba(96, 165, 250, 0.014) 50%, transparent 78%);
 }
 
 .page-cashier .cu-stage[data-tone],
 .page-cashier .yb-wrap--full .yb-mob-card[data-tone] {
   background-color: var(--surface);
-  background-image: radial-gradient(75% 75% at 50% 50%, rgba(0, 110, 255, 0.065) 0%, rgba(96, 165, 250, 0.018) 50%, transparent 78%);
+  background-image:
+    radial-gradient(88% 72% at 6% 0%, rgba(0, 110, 255, 0.08) 0%, rgba(96, 165, 250, 0.025) 46%, transparent 74%),
+    radial-gradient(64% 68% at 52% 54%, rgba(0, 110, 255, 0.05) 0%, rgba(96, 165, 250, 0.014) 50%, transparent 78%);
 }
 
 [data-theme="dark"] .page-cashier .cu-stage,
 [data-theme="dark"] .page-cashier .cu-stage[data-tone],
 [data-theme="dark"] .page-cashier .yb-wrap--full .yb-mob-card[data-tone] {
   background-color: var(--surface);
-  background-image: radial-gradient(75% 75% at 50% 50%, rgba(59, 130, 246, 0.13) 0%, rgba(96, 165, 250, 0.035) 50%, transparent 78%);
+  background-image:
+    radial-gradient(88% 72% at 6% 0%, rgba(59, 130, 246, 0.15) 0%, rgba(96, 165, 250, 0.04) 48%, transparent 76%),
+    radial-gradient(64% 68% at 52% 54%, rgba(59, 130, 246, 0.11) 0%, rgba(96, 165, 250, 0.03) 50%, transparent 78%);
 }
 
 .page-cashier .yb-wrap--full .yb-phone {
