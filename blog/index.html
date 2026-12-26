@@ -1,24 +1,24 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../assets/favicon.png" type="image/png" sizes="256x256">
-<link rel="apple-touch-icon" href="../assets/favicon.png">
-<meta name="theme-color" content="#262624">
-<title>Notes on Design &amp; Systems · Anton Bozhatarnyk</title>
-<meta name="description" content="Essays on design tokens, multi-brand design systems, DesignOps, and the craft of shipping digital products in production.">
+<link rel="icon" href="../assets/favicon.svg?v=3" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon.png?v=3" type="image/png" sizes="256x256">
+<link rel="apple-touch-icon" href="../assets/favicon.png?v=3">
+<meta name="theme-color" content="#ffffff">
+<title>Blog — Notes on Design &amp; Systems — Anton Bozhatarnyk</title>
+<meta name="description" content="Practical essays by Anton Bozhatarnyk on B2B payment checkouts, design systems, product craft, and the reality of shipping digital products.">
 <meta name="author" content="Anton Bozhatarnyk">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://antonyui.com/blog/">
 <link rel="alternate" type="application/rss+xml" title="Anton Bozhatarnyk — Notes on Design" href="https://antonyui.com/feed.xml">
 <!-- Open Graph -->
-<meta property="og:title" content="Notes on Design &amp; Systems · Anton Bozhatarnyk">
-<meta property="og:description" content="Essays on design tokens, multi-brand design systems, DesignOps, and the craft of shipping digital products in production.">
+<meta property="og:title" content="Blog — Notes on Design &amp; Systems — Anton Bozhatarnyk">
+<meta property="og:description" content="Practical essays by Anton Bozhatarnyk on B2B payment checkouts, design systems, product craft, and the reality of shipping digital products.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://antonyui.com/blog/">
-<meta property="og:image" content="https://antonyui.com/assets/images/og-cover.jpg">
+<meta property="og:image" content="https://antonyui.com/assets/images/og-cover.jpg?v=2">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -27,9 +27,9 @@
 <meta property="og:locale" content="en_US">
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Notes on Design &amp; Systems · Anton Bozhatarnyk">
-<meta name="twitter:description" content="Essays on design tokens, multi-brand design systems, DesignOps, and the craft of shipping digital products in production.">
-<meta name="twitter:image" content="https://antonyui.com/assets/images/og-cover.jpg">
+<meta name="twitter:title" content="Blog — Notes on Design &amp; Systems — Anton Bozhatarnyk">
+<meta name="twitter:description" content="Practical essays by Anton Bozhatarnyk on B2B payment checkouts, design systems, product craft, and the reality of shipping digital products.">
+<meta name="twitter:image" content="https://antonyui.com/assets/images/og-cover.jpg?v=2">
 <meta name="twitter:image:alt" content="Notes on Design &amp; Systems — essays by Anton Bozhatarnyk">
 <!-- JSON-LD -->
 <script type="application/ld+json">
@@ -37,20 +37,16 @@
   "@context": "https://schema.org",
   "@type": "Blog",
   "name": "Notes on Design & Systems",
-  "description": "Essays on design tokens, multi-brand design systems, DesignOps, and the craft of shipping digital products.",
+  "description": "Practical essays by Anton Bozhatarnyk on B2B payment checkouts, design systems, product craft, and the reality of shipping digital products.",
   "url": "https://antonyui.com/blog/",
   "author": {
     "@type": "Person",
+    "@id": "https://antonyui.com/#person",
     "name": "Anton Bozhatarnyk",
-    "url": "https://antonyui.com"
+    "url": "https://antonyui.com/"
   }
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/styles.css?v=2.8">
-<script src="../assets/js/app.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -71,99 +67,209 @@
   ]
 }
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/refresh-preview.css?v=80">
+<script src="../assets/js/app.js?v=5.9"></script>
+<script src="../assets/js/rail-backdrop.js?v=2" defer></script>
 </head>
-<body>
+<body class="page-refresh">
+
+<div class="rf-rail-backdrop rf-rail-backdrop--subtle" data-rail-backdrop="subtle" aria-hidden="true"></div>
 
 <a class="skip-link" href="#main">Skip to content</a>
 
-<!-- NAV -->
-<nav>
-  <div class="nav-inner">
-    <a href="../index.html" class="nav-logo"><img src="../assets/images/avatar.jpeg" class="nav-avatar" alt="" width="28" height="28" decoding="async"> Anton Bozhatarnyk</a>
-    <div class="nav-links">
+<!-- FLOATING PILL NAV -->
+<nav class="rf-nav" aria-label="Primary navigation">
+  <div class="rf-nav-inner">
+    <a href="../index.html" class="rf-logo">
+      <img src="../assets/images/avatar.webp" class="rf-avatar" alt="" width="28" height="28" decoding="async">
+      Anton Bozhatarnyk
+    </a>
+    <div class="rf-nav-links">
       <a href="../work/index.html">Work</a>
-      <a href="../index.html#expertise">Expertise</a>
       <a href="../about/index.html">About</a>
-      <a href="index.html">Blog</a>
+      <a href="index.html" aria-current="page">Blog</a>
     </div>
-    <div class="nav-right">
-      <div class="theme-toggle">
-        <button type="button" class="theme-btn active" id="btn-dark" onclick="setTheme('dark')" aria-label="Dark mode" aria-pressed="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 9.17A5.5 5.5 0 0 1 4.83 2 5.5 5.5 0 1 0 12 9.17z" fill="currentColor"/></svg></button>
-        <button type="button" class="theme-btn" id="btn-light" onclick="setTheme('light')" aria-label="Light mode" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="7" cy="7" r="2.5" fill="currentColor"/><line x1="7" y1="1" x2="7" y2="2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="7" y1="11.5" x2="7" y2="13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="1" y1="7" x2="2.5" y2="7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="11.5" y1="7" x2="13" y2="7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="2.93" y1="2.93" x2="4" y2="4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="10" y1="10" x2="11.07" y2="11.07" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="11.07" y1="2.93" x2="10" y2="4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="4" y1="10" x2="2.93" y2="11.07" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+    <div class="rf-nav-right">
+      <div class="rf-theme-toggle" role="group" aria-label="Color theme">
+        <button type="button" class="rf-theme-btn" id="btn-dark" onclick="setTheme('dark')" aria-label="Dark mode" aria-pressed="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 14.0784C20.3003 14.7189 18.9301 15.0821 17.4751 15.0821C12.7491 15.0821 8.91792 11.2509 8.91792 6.52485C8.91792 5.06986 9.28105 3.69968 9.92163 2.5C5.66765 3.49698 2.5 7.31513 2.5 11.8731C2.5 17.1899 6.8101 21.5 12.1269 21.5C16.6849 21.5 20.503 18.3324 21.5 14.0784Z"/></svg>
+        </button>
+        <button type="button" class="rf-theme-btn active" id="btn-light" onclick="setTheme('light')" aria-label="Light mode" aria-pressed="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2V3.5M12 20.5V22M19.0711 4.92893L18.0104 5.98959M5.98959 18.0104L4.92893 19.0711M22 12H20.5M3.5 12H2M19.0711 19.0711L18.0104 18.0104M5.98959 5.98959L4.92893 4.92893"/></svg>
+        </button>
       </div>
-      <a href="mailto:designantonyui@gmail.com?subject=Senior%20Product%20Designer%20role%20%E2%80%94%20%5Bcompany%5D%20(via%20antonyui.com)" class="nav-cta">Let's talk →</a>
-      <button type="button" class="nav-menu-btn" id="nav-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-mobile">
+      <a href="mailto:designantonyui@gmail.com?subject=Senior%20Product%20Designer%20role%20%E2%80%94%20%5Bcompany%5D%20(via%20antonyui.com)" class="rf-nav-cta">Let's talk</a>
+      <button type="button" class="rf-menu-btn" id="nav-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-mobile">
         <span></span><span></span><span></span>
       </button>
     </div>
   </div>
-  <div class="nav-mobile" id="nav-mobile">
-    <div class="nav-mobile-inner">
+  <div class="rf-mobile" id="nav-mobile">
+    <div class="rf-mobile-inner">
       <a href="../work/index.html">Work</a>
-      <a href="../index.html#expertise">Expertise</a>
       <a href="../about/index.html">About</a>
-      <a href="index.html">Blog</a>
-      <a href="mailto:designantonyui@gmail.com?subject=Senior%20Product%20Designer%20role%20%E2%80%94%20%5Bcompany%5D%20(via%20antonyui.com)" class="nav-mobile-cta">Let's talk →</a>
+      <a href="index.html" aria-current="page">Blog</a>
+      <a href="mailto:designantonyui@gmail.com?subject=Senior%20Product%20Designer%20role%20%E2%80%94%20%5Bcompany%5D%20(via%20antonyui.com)" class="rf-mobile-cta">Let's talk</a>
     </div>
   </div>
 </nav>
 
-<!-- BLOG HERO -->
-<div class="blog-hero" id="main">
-  <div class="dot-bg"></div>
-  <div class="site">
-    <div class="section-label">Writing</div>
-    <h1>
-      <strong>Notes on Design.</strong><br>
-      <span style="color:var(--muted);font-weight:300;">Systems, architecture, and the reality of shipping.</span>
-    </h1>
-    <p class="hero-sub">Practical essays on design tokens, multi-brand architecture, and handoff contracts, alongside honest reflections on craft and process.</p>
-  </div>
-</div>
+<main id="main" tabindex="-1">
+  <div class="rf-wrap">
 
-<!-- POST LIST -->
-<div class="section" style="border-bottom:none;">
-  <div class="site">
-    <h2 class="section-label">Articles &amp; Notes</h2>
-    <!-- NEW POSTS GO HERE — add a <a class="post-card"> block at the TOP of .blog-list -->
-    <div class="blog-list">
-      <a href="2026-09-20-dealing-with-the-blank-canvas.html" class="post-card">
-        <span class="post-arrow" aria-hidden="true">→</span>
-        <div class="post-date"><span class="post-tag-inline">Craft &amp; Practice</span> · Sep 20, 2026 · 2 min read</div>
-        <h3 class="post-title">Dealing with the blank canvas</h3>
-        <div class="post-desc">Why the hardest part of a new brief isn't the work — it's the first ten minutes of nothing, and the small ritual that gets me past it.</div>
+    <!-- HERO -->
+    <section class="rf-page-hero">
+      <div class="rf-kicker">Essays &amp; Notes</div>
+      <h1 class="rf-hero-title">
+        Notes on Design.
+        <span>Systems, architecture, and the reality of shipping.</span>
+      </h1>
+      <p class="rf-hero-sub">
+        Practical lessons on checkout architecture, design systems, and product craft.
+      </p>
+    </section>
+
+    <!-- FEATURED ESSAY + UPCOMING NOTES -->
+    <section class="rf-section rf-section--tight">
+      <a href="2026-09-28-why-your-checkout-doesnt-need-twenty-payment-methods.html" class="rf-blog-featured" data-tag="payments">
+        <div class="rf-blog-featured-body">
+          <div>
+            <div class="rf-blog-featured-meta">
+              <span class="rf-pill-chip">PAYMENTS</span>
+              <span class="rf-blog-meta-date">Sep 28, 2026</span>
+              <span class="rf-blog-meta-pill">8 min read</span>
+            </div>
+            <h2 class="rf-blog-featured-title">Why your checkout doesn't need twenty payment methods</h2>
+            <p class="rf-blog-featured-desc">What iGaming cashiers get right, what retail should borrow — and why the smartest checkout shows less, not more.</p>
+          </div>
+          <div class="rf-blog-featured-cta">
+            <span class="rf-btn-primary">Read essay</span>
+          </div>
+        </div>
+
+        <div class="rf-blog-featured-visual" aria-hidden="true">
+          <div class="rf-blog-scene">
+            <div class="rf-blog-noise-col">
+              <div class="rf-blog-noise-grid">
+                <div class="rf-blog-noise-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H14C17.7712 4 19.6569 4 20.8284 5.17157C22 6.34315 22 8.22876 22 12C22 15.7712 22 17.6569 20.8284 18.8284C19.6569 20 17.7712 20 14 20H10C6.22876 20 4.34315 20 3.17157 18.8284C2 17.6569 2 15.7712 2 12C2 8.22876 2 6.34315 3.17157 5.17157C4.34315 4 6.22876 4 10 4Z"/><path d="M2.5 9H21.5"/><path d="M14 15L18 15"/></svg></div>
+                <div class="rf-blog-noise-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3H14C14.93 3 15.395 3 15.7765 3.10222C16.8117 3.37962 17.6204 4.18827 17.8978 5.22354C18 5.60504 18 6.07003 18 7H5C3.89543 7 3 6.10457 3 5C3 3.89543 3.89543 3 5 3Z"/><path d="M3 5V15C3 17.8284 3 19.2426 3.87868 20.1213C4.75736 21 6.17157 21 9 21H15C17.8284 21 19.2426 21 20.1213 20.1213C21 19.2426 21 17.8284 21 15V13C21 10.1716 21 8.75736 20.1213 7.87868C19.2426 7 17.8284 7 15 7H7"/><path d="M21 12H19C18.535 12 18.3025 12 18.1118 12.0511C17.5941 12.1898 17.1898 12.5941 17.0511 13.1118C17 13.3025 17 13.535 17 14C17 14.465 17 14.6975 17.0511 14.8882C17.1898 15.4059 17.5941 15.8102 18.1118 15.9489C18.3025 16 18.535 16 19 16H21"/></svg></div>
+                <div class="rf-blog-noise-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12.125 5.75H12M12.25 5.75C12.25 5.88807 12.1381 6 12 6C11.8619 6 11.75 5.88807 11.75 5.75C11.75 5.61193 11.8619 5.5 12 5.5C12.1381 5.5 12.25 5.61193 12.25 5.75Z"/><path d="M9 9V19M5 19V9"/><path d="M19 9V19M15 19V9"/><path d="M2.64822 9H21.3518C21.7098 9 22 8.70651 22 8.34447C22 8.12259 21.889 7.91577 21.7051 7.79485L15.2699 3.56485C13.6829 2.52162 12.8893 2 12 2C11.1107 2 10.3171 2.52162 8.73007 3.56485L2.29495 7.79485C2.11099 7.91577 2 8.12259 2 8.34447C2 8.70651 2.29022 9 2.64822 9Z"/><path d="M20.3519 19.5858L21.0397 20.2929C21.7464 21.0194 22.0998 21.3827 21.9754 21.6913C21.8511 22 21.3513 22 20.3519 22H3.64814C2.64867 22 2.14893 22 2.02456 21.6913C1.9002 21.3827 2.25356 21.0194 2.9603 20.2929L3.64814 19.5858C3.92929 19.2968 4.06987 19.1522 4.24863 19.0761C4.4274 19 4.62621 19 5.02382 19H18.9762C19.3738 19 19.5726 19 19.7514 19.0761C19.9301 19.1522 20.0707 19.2968 20.3519 19.5858Z"/></svg></div>
+                <div class="rf-blog-noise-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/><path d="M9 12H13.2M9 12V9.2963C9 8.82489 9 8.58919 9.14645 8.44274C9.29289 8.2963 9.5286 8.2963 10 8.2963H13.2C14.1941 8.2963 15 9.1254 15 10.1481C15 11.1709 14.1941 12 13.2 12M9 12V14.7037C9 15.1751 9 15.4108 9.14645 15.5572C9.29289 15.7037 9.5286 15.7037 10 15.7037H13.2C14.1941 15.7037 15 14.8746 15 13.8518C15 12.8291 14.1941 12 13.2 12M10.4938 8.2963V7M10.4938 17V15.7037M12.8982 8.2963V7M12.8982 17V15.7037"/></svg></div>
+                <div class="rf-blog-noise-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10C2 7.17157 2 5.75736 2.87868 4.87868C3.75736 4 5.17157 4 8 4H16C18.8284 4 20.2426 4 21.1213 4.87868C22 5.75736 22 7.17157 22 10V14C22 16.8284 22 18.2426 21.1213 19.1213C20.2426 20 18.8284 20 16 20H8C5.17157 20 3.75736 20 2.87868 19.1213C2 18.2426 2 16.8284 2 14V10Z"/><path d="M6 9.90429C6 5.35988 12 9.99015 12 13H8.5C6.7632 13 6 11.4699 6 9.90429Z"/><path d="M18 9.90429C18 5.35988 12 9.99015 12 13H15.5C17.2368 13 18 11.4699 18 9.90429Z"/><path d="M12 4V20"/><path d="M2 13H22"/><path d="M15 16L12 13L9 16"/></svg></div>
+                <div class="rf-blog-noise-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6C3 4.58579 3 3.87868 3.43934 3.43934C3.87868 3 4.58579 3 6 3C7.41421 3 8.12132 3 8.56066 3.43934C9 3.87868 9 4.58579 9 6C9 7.41421 9 8.12132 8.56066 8.56066C8.12132 9 7.41421 9 6 9C4.58579 9 3.87868 9 3.43934 8.56066C3 8.12132 3 7.41421 3 6Z"/><path d="M3 18C3 16.5858 3 15.8787 3.43934 15.4393C3.87868 15 4.58579 15 6 15C7.41421 15 8.12132 15 8.56066 15.4393C9 15.8787 9 16.5858 9 18C9 19.4142 9 20.1213 8.56066 20.5607C8.12132 21 7.41421 21 6 21C4.58579 21 3.87868 21 3.43934 20.5607C3 20.1213 3 19.4142 3 18Z"/><path d="M3 12L9 12"/><path d="M12 3V8"/><path d="M15 6C15 4.58579 15 3.87868 15.4393 3.43934C15.8787 3 16.5858 3 18 3C19.4142 3 20.1213 3 20.5607 3.43934C21 3.87868 21 4.58579 21 6C21 7.41421 21 8.12132 20.5607 8.56066C20.1213 9 19.4142 9 18 9C16.5858 9 15.8787 9 15.4393 8.56066C15 8.12132 15 7.41421 15 6Z"/><path d="M21 12H15C13.5858 12 12.8787 12 12.4393 12.4393C12 12.8787 12 13.5858 12 15M12 17.7692V20.5385M15 15V16.5C15 17.9464 15.7837 18 17 18C17.5523 18 18 18.4477 18 19M16 21H15M18 15C19.4142 15 20.1213 15 20.5607 15.44C21 15.8799 21 16.5881 21 18.0043C21 19.4206 21 20.1287 20.5607 20.5687C20.24 20.8898 19.7767 20.9766 19 21"/></svg></div>
+                <div class="rf-blog-noise-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"/><path d="M9.92308 12V12.8889C9.92308 14.6071 11.147 16 12.6568 16C13.6512 16 14.5216 15.3957 15 14.4923M9.92308 12V11.1111C9.92308 9.39289 11.147 8 12.6568 8C13.6512 8 14.5216 8.60426 15 9.50774M9.92308 12H9M9.92308 12H12.9231"/></svg></div>
+                <div class="rf-blog-noise-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14.4998 12.001C14.4998 13.3817 13.3805 14.501 11.9998 14.501C10.6191 14.501 9.49982 13.3817 9.49982 12.001C9.49982 10.6203 10.6191 9.50098 11.9998 9.50098C13.3805 9.50098 14.4998 10.6203 14.4998 12.001Z"/><path d="M21.1329 5.6773C20.1903 5.38518 18.4794 5.00098 16 5.00098C11.4209 5.00098 10.1967 6.67844 3.87798 5.42458C2.92079 5.23464 2 5.94628 2 6.92214V16.9392C2 17.6275 2.47265 18.232 3.1448 18.3802C10.1096 19.9161 11.2491 18.1104 16 18.1104C17.5107 18.1104 18.7361 18.253 19.6762 18.4305C20.7719 18.6374 22 17.7984 22 16.6833V6.92803C22 6.35987 21.6756 5.84549 21.1329 5.6773Z"/></svg></div>
+                <div class="rf-blog-noise-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18.6458V8.05426C4 5.20025 4 3.77325 4.87868 2.88663C5.75736 2 7.17157 2 10 2H14C16.8284 2 18.2426 2 19.1213 2.88663C20 3.77325 20 5.20025 20 8.05426V18.6458C20 20.1575 20 20.9133 19.538 21.2108C18.7831 21.6971 17.6161 20.6774 17.0291 20.3073C16.5441 20.0014 16.3017 19.8485 16.0325 19.8397C15.7417 19.8301 15.4949 19.9768 14.9709 20.3073L13.06 21.5124C12.5445 21.8374 12.2868 22 12 22C11.7132 22 11.4555 21.8374 10.94 21.5124L9.02913 20.3073C8.54415 20.0014 8.30166 19.8485 8.03253 19.8397C7.74172 19.8301 7.49493 19.9768 6.97087 20.3073C6.38395 20.6774 5.21687 21.6971 4.46195 21.2108C4 20.9133 4 20.1575 4 18.6458Z"/><path d="M11 11H8"/><path d="M14 7L8 7"/></svg></div>
+              </div>
+              <span class="rf-blog-diag-tag rf-blog-diag-tag--muted">20 methods</span>
+            </div>
+            <svg class="rf-blog-funnel-rail" viewBox="0 0 28 44" fill="none" aria-hidden="true">
+              <path d="M2 22H23" stroke="rgba(0, 110, 255, 0.34)" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M18 16L24 22L18 28" stroke="var(--orange)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="rf-blog-co-col">
+              <div class="rf-blog-checkout-card">
+                <div class="rf-blog-co-head">
+                  <span class="rf-blog-co-lbl">Total</span>
+                  <span class="rf-blog-co-amt">€1,249</span>
+                </div>
+                <div class="rf-blog-co-row is-active">
+                  <span class="rf-blog-co-left">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5.22576 11.3294L12.224 2.34651C12.7713 1.64397 13.7972 2.08124 13.7972 3.01707V9.96994C13.7972 10.5305 14.1995 10.985 14.6958 10.985H18.0996C18.8729 10.985 19.2851 12.0149 18.7742 12.6706L11.776 21.6535C11.2287 22.356 10.2028 21.9188 10.2028 20.9829V14.0301C10.2028 13.4695 9.80048 13.015 9.3042 13.015H5.90035C5.12711 13.015 4.71494 11.9851 5.22576 11.3294Z"/></svg>
+                    <span class="rf-blog-co-name">BLIK</span>
+                  </span>
+                  <span class="rf-blog-co-right">
+                    <span class="rf-blog-co-tag">instant</span>
+                    <svg class="rf-blog-co-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z"/><path d="M8 12.5L10.5 15L16 9"/></svg>
+                  </span>
+                </div>
+                <div class="rf-blog-co-row">
+                  <span class="rf-blog-co-left">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H14C17.7712 4 19.6569 4 20.8284 5.17157C22 6.34315 22 8.22876 22 12C22 15.7712 22 17.6569 20.8284 18.8284C19.6569 20 17.7712 20 14 20H10C6.22876 20 4.34315 20 3.17157 18.8284C2 17.6569 2 15.7712 2 12C2 8.22876 2 6.34315 3.17157 5.17157C4.34315 4 6.22876 4 10 4Z"/><path d="M2.5 9H21.5"/><path d="M14 15L18 15"/></svg>
+                    <span class="rf-blog-co-name">Card</span>
+                  </span>
+                  <span class="rf-blog-co-radio" aria-hidden="true"></span>
+                </div>
+                <div class="rf-blog-co-row">
+                  <span class="rf-blog-co-left">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6.29358 4.83499L4.16511 17.6712C3.98586 18.7522 3.89623 19.2927 4.19427 19.6464C4.49231 20 5.03749 20 6.12785 20H6.53027C7.35308 20 7.76448 20 8.04501 19.7555C8.32554 19.5109 8.38372 19.1016 8.50008 18.2828L8.96761 14.9934C9.00457 14.7333 9.02305 14.6033 9.05213 14.492C9.26041 13.6948 9.93391 13.1077 10.7485 13.0132C10.8622 13 10.9929 13 11.2543 13H12.4163C15.5113 13 18.1943 10.8473 18.8803 7.81384C19.5536 4.83576 17.3016 2 14.2631 2H9.62312C8.5093 2 7.95239 2 7.51383 2.2348C7.26304 2.36907 7.04377 2.55577 6.87077 2.78235C6.56824 3.17856 6.47669 3.7307 6.29358 4.83499Z"/><path d="M8.24315 19.4998L8.01451 20.8325C7.90978 21.4429 8.38532 21.9998 9.01128 21.9998H11.0018C11.4961 21.9998 11.9179 21.6464 11.9991 21.1642L12.7285 16.8354C12.8098 16.3533 13.2316 15.9998 13.7258 15.9998H15.5289C18.11 15.9998 20.3448 14.2267 20.9047 11.7345C21.2967 9.99004 20.4437 8.30993 19 7.50098"/></svg>
+                    <span class="rf-blog-co-name">PayPal</span>
+                  </span>
+                  <span class="rf-blog-co-radio" aria-hidden="true"></span>
+                </div>
+                <div class="rf-blog-co-btn">Pay €1,249.00</div>
+              </div>
+              <span class="rf-blog-diag-tag rf-blog-diag-tag--focus">THE RIGHT 3</span>
+            </div>
+          </div>
+        </div>
       </a>
 
-      <a href="2026-07-15-token-naming-conventions-that-survive-production.html" class="post-card">
-        <span class="post-arrow" aria-hidden="true">→</span>
-        <div class="post-date"><span class="post-tag-inline">Design Systems</span> · Jul 15, 2026 · 9 min read</div>
-        <h3 class="post-title">The token naming conventions that actually survive production</h3>
-        <div class="post-desc">Why most design token taxonomies collapse when dark mode or a rebrand arrives, and the 3-tier convention that actually works in production.</div>
-      </a>
+      <div class="rf-upcoming-wrap">
+        <div class="rf-kicker">Upcoming notes</div>
+        <div class="rf-upcoming-grid">
+          <article class="rf-upcoming-card">
+            <div class="rf-upcoming-top">
+              <span class="rf-upcoming-cat">Fintech UX</span>
+              <span class="rf-pill-chip">DRAFTING</span>
+            </div>
+            <h3 class="rf-upcoming-title">Unknown is a state, not a failure</h3>
+            <p class="rf-upcoming-desc">Why hiding Retry during bank timeouts prevents double charges and cuts payment disputes.</p>
+          </article>
 
-      <a href="2026-05-12-architecting-a-multibrand-design-system.html" class="post-card">
-        <span class="post-arrow" aria-hidden="true">→</span>
-        <div class="post-date"><span class="post-tag-inline">Design Systems</span> · May 12, 2026 · 10 min read</div>
-        <h3 class="post-title">Architecting a multi-brand design system without losing your mind</h3>
-        <div class="post-desc">How to structure shared components and themes across multiple products without maintaining separate libraries or building 50-variant Frankenstein components.</div>
-      </a>
-    </div>
-  </div>
-</div>
+          <article class="rf-upcoming-card">
+            <div class="rf-upcoming-top">
+              <span class="rf-upcoming-cat">Design Systems</span>
+              <span class="rf-pill-chip">DRAFTING</span>
+            </div>
+            <h3 class="rf-upcoming-title">Three-tier tokens for multi-brand white-label UI</h3>
+            <p class="rf-upcoming-desc">How three operator skins share one React codebase without forking a single payment flow.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-<!-- FOOTER -->
-<footer>
-  <div class="footer-inner">
-    <div class="footer-copy">© 2026 · Anton Bozhatarnyk</div>
-    <div class="footer-status"><span class="footer-status-pill"><span class="footer-status-dot"></span>Available · Poland / Remote EU</span></div>
-    <div class="footer-links">
-      <a href="mailto:designantonyui@gmail.com?subject=Senior%20Product%20Designer%20role%20%E2%80%94%20%5Bcompany%5D%20(via%20antonyui.com)">Email</a>
-      <a href="https://www.linkedin.com/in/antony-bozhatarnyk-b6068441/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="../feed.xml">RSS</a>
-    </div>
+    <!-- CTA -->
+    <section class="rf-section rf-section--tight">
+      <div class="rf-cta-band rf-cta-band--sky">
+        <div class="rf-cta-status">
+          <span class="rf-status-dot" aria-hidden="true"></span>
+          <span>Open to senior roles</span>
+        </div>
+        <div class="rf-cta-band-copy">
+          <h2 class="rf-cta-band-title">Let's build something clear and scalable.</h2>
+          <p class="rf-cta-band-desc">6+ years designing scalable design systems, B2B payment interfaces, and design-to-code handoff workflows.</p>
+        </div>
+        <div class="rf-actions">
+          <a href="mailto:designantonyui@gmail.com?subject=Senior%20Product%20Designer%20role%20%E2%80%94%20%5Bcompany%5D%20(via%20antonyui.com)" class="rf-btn-primary">Email me</a>
+          <a href="../assets/Anton-Bozhatarnyk-CV.pdf" class="rf-btn-soft" download="Anton-Bozhatarnyk-CV.pdf">Download CV</a>
+          <a href="https://www.linkedin.com/in/antonbozhatarnyk/" class="rf-btn-soft" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+        <div class="rf-cta-foot">
+          <span>Poznań, Poland (CET)</span>
+          <span>Remote across EU</span>
+          <span>EU work authorized</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="rf-footer">
+      <div class="rf-footer-inner">
+        <span>© <span data-current-year>2026</span> Anton Bozhatarnyk</span>
+        <div class="rf-footer-links">
+          <a href="mailto:designantonyui@gmail.com?subject=Senior%20Product%20Designer%20role%20%E2%80%94%20%5Bcompany%5D%20(via%20antonyui.com)">Email</a>
+          <a href="https://www.linkedin.com/in/antonbozhatarnyk/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="../feed.xml">RSS</a>
+        </div>
+      </div>
+    </footer>
+
   </div>
-</footer>
+</main>
 
 </body>
 </html>
-

@@ -1,11 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <!-- Background -->
-  <rect width="32" height="32" fill="#141412"/>
-  <!-- Corner brackets -->
-  <polyline points="3,8 3,3 8,3" fill="none" stroke="#FB6B23" stroke-width="1.5" stroke-linecap="square"/>
-  <polyline points="24,3 29,3 29,8" fill="none" stroke="#FB6B23" stroke-width="1.5" stroke-linecap="square"/>
-  <polyline points="3,24 3,29 8,29" fill="none" stroke="#FB6B23" stroke-width="1.5" stroke-linecap="square"/>
-  <polyline points="24,29 29,29 29,24" fill="none" stroke="#FB6B23" stroke-width="1.5" stroke-linecap="square"/>
-  <!-- Monogram -->
-  <text x="16" y="21" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#ffffff" letter-spacing="-0.5">AB</text>
+  <defs>
+    <linearGradient id="bg-light" x1="2" y1="1" x2="30" y2="31" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EAF2FF"/>
+    </linearGradient>
+    <linearGradient id="bg-dark" x1="2" y1="1" x2="30" y2="31" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14233F"/>
+      <stop offset="100%" stop-color="#080F1D"/>
+    </linearGradient>
+    <style>
+      .fav-card { fill: url(#bg-light); stroke: #006EFF; stroke-width: 1.35; }
+      .fav-arch { stroke: #0B1220; }
+      .fav-dot  { fill: #006EFF; }
+      @media (prefers-color-scheme: dark) {
+        .fav-card { fill: url(#bg-dark); stroke: #3B82F6; stroke-opacity: 0.65; }
+        .fav-arch { stroke: #FFFFFF; }
+        .fav-dot  { fill: #2E85FF; }
+      }
+    </style>
+  </defs>
+  <rect class="fav-card" x="1.25" y="1.25" width="29.5" height="29.5" rx="8.75"/>
+  <path class="fav-arch" d="M8.6 23.2L14.8 9.2C15.22 8.25 16.78 8.25 17.2 9.2L23.4 23.2" fill="none" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="fav-dot" cx="16" cy="20.4" r="2.2"/>
 </svg>

@@ -1,0 +1,25 @@
+{
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/work/crm-dashboard", "destination": "/work/", "permanent": true },
+    { "source": "/work/crm-dashboard.html", "destination": "/work/", "permanent": true },
+    { "source": "/work/pharos", "destination": "/work/", "permanent": true },
+    { "source": "/work/pharos.html", "destination": "/work/", "permanent": true },
+    { "source": "/work/writewise", "destination": "/work/", "permanent": true },
+    { "source": "/work/writewise.html", "destination": "/work/", "permanent": true },
+    { "source": "/work/pgway", "destination": "/work/cashier", "permanent": true },
+    { "source": "/work/pgway.html", "destination": "/work/cashier", "permanent": true },
+    { "source": "/blog/2026-10-29-designing-a-quiet-ai-extension", "destination": "/blog/", "permanent": true },
+    { "source": "/blog/2026-10-29-designing-a-quiet-ai-extension.html", "destination": "/blog/", "permanent": true },
+    { "source": "/blog/2026-04-18-structuring-figma-variables-for-production", "destination": "/blog/", "permanent": true },
+    { "source": "/blog/2026-04-18-structuring-figma-variables-for-production.html", "destination": "/blog/", "permanent": true },
+    { "source": "/blog/2026-05-12-architecting-a-multibrand-design-system", "destination": "/blog/", "permanent": true },
+    { "source": "/blog/2026-05-12-architecting-a-multibrand-design-system.html", "destination": "/blog/", "permanent": true },
+    { "source": "/blog/2026-07-15-token-naming-conventions-that-survive-production", "destination": "/blog/", "permanent": true },
+    { "source": "/blog/2026-07-15-token-naming-conventions-that-survive-production.html", "destination": "/blog/", "permanent": true },
+    { "source": "/blog/2026-06-03-stop-building-80-variant-components-in-figma", "destination": "/blog/", "permanent": true },
+    { "source": "/blog/2026-06-03-stop-building-80-variant-components-in-figma.html", "destination": "/blog/", "permanent": true },
+    { "source": "/blog/2026-09-20-dealing-with-the-blank-canvas", "destination": "/blog/", "permanent": true },
+    { "source": "/blog/2026-09-20-dealing-with-the-blank-canvas.html", "destination": "/blog/", "permanent": true }
+  ]
+}

@@ -3,38 +3,22 @@
   <channel>
     <title>Notes on Design &amp; Systems · Anton Bozhatarnyk</title>
     <link>https://antonyui.com/blog/</link>
-    <description>Practical essays on design tokens, multi-brand architecture, and handoff contracts, alongside honest reflections on craft and process.</description>
+    <description>Practical essays on payment checkouts, design systems, product craft, and the reality of shipping digital products in production.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 20 Sep 2026 09:00:00 +0200</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 19:00:00 +0100</lastBuildDate>
     <atom:link href="https://antonyui.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
-      <url>https://antonyui.com/assets/images/og-cover.jpg</url>
+      <url>https://antonyui.com/assets/images/og-cover.jpg?v=2</url>
       <title>Notes on Design &amp; Systems · Anton Bozhatarnyk</title>
       <link>https://antonyui.com/blog/</link>
     </image>
 
     <item>
-      <title>Dealing with the blank canvas</title>
-      <link>https://antonyui.com/blog/2026-09-20-dealing-with-the-blank-canvas</link>
-      <guid isPermaLink="true">https://antonyui.com/blog/2026-09-20-dealing-with-the-blank-canvas</guid>
-      <pubDate>Sun, 20 Sep 2026 09:00:00 +0200</pubDate>
-      <description>Why the hardest part of a new brief isn't the work — it's the first ten minutes of nothing, and the small ritual that gets me past it.</description>
-    </item>
-
-    <item>
-      <title>The token naming conventions that actually survive production</title>
-      <link>https://antonyui.com/blog/2026-07-15-token-naming-conventions-that-survive-production</link>
-      <guid isPermaLink="true">https://antonyui.com/blog/2026-07-15-token-naming-conventions-that-survive-production</guid>
-      <pubDate>Wed, 15 Jul 2026 09:00:00 +0200</pubDate>
-      <description>Why most design token taxonomies collapse when dark mode or a rebrand arrives, and the 3-tier convention that actually works in production.</description>
-    </item>
-
-    <item>
-      <title>Architecting a multi-brand design system without losing your mind</title>
-      <link>https://antonyui.com/blog/2026-05-12-architecting-a-multibrand-design-system</link>
-      <guid isPermaLink="true">https://antonyui.com/blog/2026-05-12-architecting-a-multibrand-design-system</guid>
-      <pubDate>Tue, 12 May 2026 09:00:00 +0200</pubDate>
-      <description>How to structure shared components and themes across multiple products without maintaining separate libraries or building 50-variant Frankenstein components.</description>
+      <title>Why your checkout doesn't need twenty payment methods</title>
+      <link>https://antonyui.com/blog/2026-09-28-why-your-checkout-doesnt-need-twenty-payment-methods</link>
+      <guid isPermaLink="true">https://antonyui.com/blog/2026-09-28-why-your-checkout-doesnt-need-twenty-payment-methods</guid>
+      <pubDate>Mon, 28 Sep 2026 09:00:00 +0200</pubDate>
+      <description>What iGaming cashiers get right, what retail should borrow — and why the smartest checkout shows less, not more.</description>
     </item>
   </channel>
 </rss>

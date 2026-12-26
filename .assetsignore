@@ -1,0 +1,25 @@
+# .assetsignore — excluded from the deploy upload (gitignore-style).
+# The assets directory is the repo root, so without this every dot-dir,
+# internal doc and config file would go out with the site.
+docs/**
+manrope-preview/**
+.git/**
+.claude/**
+.wrangler/**
+.storybook/**
+storybook-static/**
+stories/**
+scripts/**
+widget-workspace/**
+node_modules/**
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+package.json
+package-lock.json
+vercel.json
+wrangler.jsonc
+.vercelignore
+.assetsignore

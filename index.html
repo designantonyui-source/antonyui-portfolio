@@ -1,35 +1,36 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="assets/favicon.png" type="image/png" sizes="256x256">
-<link rel="apple-touch-icon" href="assets/favicon.png">
-<meta name="theme-color" content="#262624">
-<title>Anton Bozhatarnyk — Senior Product Designer · Remote EU</title>
-<meta name="description" content="Senior Product Designer in Poland — design systems, design tokens and complex fintech/B2B platforms. Remote across the EU. Available now.">
+<link rel="icon" href="assets/favicon.svg?v=3" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.png?v=3" type="image/png" sizes="256x256">
+<link rel="apple-touch-icon" href="assets/favicon.png?v=3">
+<meta name="theme-color" content="#ffffff">
+<title>Anton Bozhatarnyk — Design Systems &amp; B2B Payments Designer</title>
+<meta name="description" content="Senior Product Designer in Poland — design systems for B2B payments &amp; PSPs, white-label widgets, operator CRMs, and design tokens. Remote EU, available now.">
 <meta name="author" content="Anton Bozhatarnyk">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://antonyui.com/">
+<link rel="alternate" type="application/rss+xml" title="Anton Bozhatarnyk — Notes on Design" href="https://antonyui.com/feed.xml">
 <!-- Open Graph -->
-<meta property="og:title" content="Anton Bozhatarnyk — Senior Product Designer · Remote EU">
-<meta property="og:description" content="Senior Product Designer in Poland — design systems, design tokens and complex fintech/B2B platforms. Remote across the EU. Available now.">
+<meta property="og:title" content="Anton Bozhatarnyk — Design Systems &amp; B2B Payments Designer">
+<meta property="og:description" content="Senior Product Designer in Poland — design systems for B2B payments &amp; PSPs, white-label widgets, operator CRMs, and design tokens. Remote EU, available now.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://antonyui.com/">
-<meta property="og:image" content="https://antonyui.com/assets/images/og-cover.jpg">
+<meta property="og:image" content="https://antonyui.com/assets/images/og-cover.jpg?v=2">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Anton Bozhatarnyk — Senior Product Designer specialising in design systems and fintech UX">
+<meta property="og:image:alt" content="Anton Bozhatarnyk — Senior Product Designer specializing in design systems and B2B payments UX">
 <meta property="og:site_name" content="Anton Bozhatarnyk">
 <meta property="og:locale" content="en_US">
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Anton Bozhatarnyk — Senior Product Designer · Remote EU">
-<meta name="twitter:description" content="Senior Product Designer in Poland — design systems, design tokens and complex fintech/B2B platforms. Remote across the EU. Available now.">
-<meta name="twitter:image" content="https://antonyui.com/assets/images/og-cover.jpg">
-<meta name="twitter:image:alt" content="Anton Bozhatarnyk — Senior Product Designer specialising in design systems and fintech UX">
+<meta name="twitter:title" content="Anton Bozhatarnyk — Design Systems &amp; B2B Payments Designer">
+<meta name="twitter:description" content="Senior Product Designer in Poland — design systems for B2B payments &amp; PSPs, white-label widgets, operator CRMs, and design tokens. Remote EU, available now.">
+<meta name="twitter:image" content="https://antonyui.com/assets/images/og-cover.jpg?v=2">
+<meta name="twitter:image:alt" content="Anton Bozhatarnyk — Senior Product Designer specializing in design systems and B2B payments UX">
 <!-- JSON-LD -->
 <script type="application/ld+json">
 {
@@ -40,18 +41,13 @@
   "jobTitle": "Senior Product Designer",
   "url": "https://antonyui.com",
   "email": "designantonyui@gmail.com",
-  "image": "https://antonyui.com/assets/images/avatar.jpeg",
+  "image": "https://antonyui.com/assets/images/avatar.webp",
   "address": { "@type": "PostalAddress", "addressCountry": "PL" },
   "knowsLanguage": ["en", "uk", "ru", "pl"],
-  "sameAs": ["https://www.linkedin.com/in/antony-bozhatarnyk-b6068441/"],
-  "knowsAbout": ["Design Systems", "DesignOps", "Fintech UX", "UX Design", "B2B SaaS", "Token Studio", "Figma", "Framer"]
+  "sameAs": ["https://www.linkedin.com/in/antonbozhatarnyk/"],
+  "knowsAbout": ["Design Systems", "DesignOps", "B2B Payments", "Fintech UX", "White-Label Systems", "Back-Office CRM", "AI Prototyping", "B2B SaaS", "Token Studio", "Figma", "Framer"]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=2.8">
-<script src="assets/js/app.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -67,233 +63,772 @@
   }
 }
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/refresh-preview.css?v=80">
+<script src="assets/js/app.js?v=5.9"></script>
+<script src="assets/js/rail-backdrop.js?v=2" defer></script>
 </head>
-<body>
+<body class="page-refresh">
+
+<!-- TOKEN PIPELINE PRELOADER (homepage, once per session; force replay via ?loader=1) -->
+<div class="rf-preloader" id="rf-preloader" aria-hidden="true">
+  <div class="rf-pre-stage">
+    <div class="rf-pre-tokens">
+      <span class="rf-pre-tok" data-pre-step="1"><i class="rf-pre-swatch"></i>--accent <em>#005CD6</em></span>
+      <span class="rf-pre-tok" data-pre-step="2">--font <em>Manrope</em></span>
+      <span class="rf-pre-tok" data-pre-step="3">--radius <em>22px</em></span>
+    </div>
+
+    <svg class="rf-pre-rails" viewBox="0 0 360 76" fill="none" preserveAspectRatio="none" aria-hidden="true">
+      <path class="rf-pre-rail" d="M62 2 C 62 42, 180 28, 180 74"/>
+      <path class="rf-pre-rail" d="M180 2 L 180 74"/>
+      <path class="rf-pre-rail" d="M298 2 C 298 42, 180 28, 180 74"/>
+      <path class="rf-pre-pulse" pathLength="100" d="M62 2 C 62 42, 180 28, 180 74"/>
+      <path class="rf-pre-pulse rf-pre-pulse--d1" pathLength="100" d="M180 2 L 180 74"/>
+      <path class="rf-pre-pulse rf-pre-pulse--d2" pathLength="100" d="M298 2 C 298 42, 180 28, 180 74"/>
+    </svg>
+
+    <div class="rf-pre-hub">
+      <div class="rf-pre-hub-top">
+        <div class="rf-pre-brand">
+          <span class="rf-pre-dot" data-pre-dot></span>
+          <span class="rf-pre-name">AntonyUI</span>
+        </div>
+        <span class="rf-pre-pct" data-pre-pct>00%</span>
+      </div>
+      <div class="rf-pre-track"><span class="rf-pre-fill" data-pre-fill></span></div>
+    </div>
+
+    <div class="rf-pre-status" data-pre-status>Compiling tokens</div>
+  </div>
+</div>
+
+<div class="rf-rail-backdrop rf-rail-backdrop--hero" data-rail-backdrop="hero" aria-hidden="true"></div>
 
 <a class="skip-link" href="#main">Skip to content</a>
 
-<!-- NAV -->
-<nav>
-  <div class="nav-inner">
-    <a href="index.html" class="nav-logo"><img src="assets/images/avatar.jpeg" class="nav-avatar" alt="" width="28" height="28" decoding="async"> Anton Bozhatarnyk</a>
-    <div class="nav-links">
+<!-- FLOATING PILL NAV -->
+<nav class="rf-nav" aria-label="Primary navigation">
+  <div class="rf-nav-inner">
+    <a href="index.html" class="rf-logo">
+      <img src="assets/images/avatar.webp" class="rf-avatar" alt="" width="28" height="28" decoding="async">
+      Anton Bozhatarnyk
+    </a>
+    <div class="rf-nav-links">
       <a href="work/index.html">Work</a>
-      <a href="#expertise">Expertise</a>
       <a href="about/index.html">About</a>
       <a href="blog/index.html">Blog</a>
     </div>
-    <div class="nav-right">
-      <div class="theme-toggle">
-        <button type="button" class="theme-btn active" id="btn-dark" onclick="setTheme('dark')" aria-label="Dark mode" aria-pressed="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 9.17A5.5 5.5 0 0 1 4.83 2 5.5 5.5 0 1 0 12 9.17z" fill="currentColor"/></svg></button>
-        <button type="button" class="theme-btn" id="btn-light" onclick="setTheme('light')" aria-label="Light mode" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="7" cy="7" r="2.5" fill="currentColor"/><line x1="7" y1="1" x2="7" y2="2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="7" y1="11.5" x2="7" y2="13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="1" y1="7" x2="2.5" y2="7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="11.5" y1="7" x2="13" y2="7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="2.93" y1="2.93" x2="4" y2="4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="10" y1="10" x2="11.07" y2="11.07" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="11.07" y1="2.93" x2="10" y2="4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="4" y1="10" x2="2.93" y2="11.07" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+    <div class="rf-nav-right">
+      <div class="rf-theme-toggle" role="group" aria-label="Color theme">
+        <button type="button" class="rf-theme-btn" id="btn-dark" onclick="setTheme('dark')" aria-label="Dark mode" aria-pressed="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 14.0784C20.3003 14.7189 18.9301 15.0821 17.4751 15.0821C12.7491 15.0821 8.91792 11.2509 8.91792 6.52485C8.91792 5.06986 9.28105 3.69968 9.92163 2.5C5.66765 3.49698 2.5 7.31513 2.5 11.8731C2.5 17.1899 6.8101 21.5 12.1269 21.5C16.6849 21.5 20.503 18.3324 21.5 14.0784Z"/></svg>
+        </button>
+        <button type="button" class="rf-theme-btn active" id="btn-light" onclick="setTheme('light')" aria-label="Light mode" aria-pressed="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2V3.5M12 20.5V22M19.0711 4.92893L18.0104 5.98959M5.98959 18.0104L4.92893 19.0711M22 12H20.5M3.5 12H2M19.0711 19.0711L18.0104 18.0104M5.98959 5.98959L4.92893 4.92893"/></svg>
+        </button>
       </div>
-      <a href="mailto:designantonyui@gmail.com?subject=Senior%20Product%20Designer%20role%20%E2%80%94%20%5Bcompany%5D%20(via%20antonyui.com)" class="nav-cta">Let's talk →</a>
-      <button type="button" class="nav-menu-btn" id="nav-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-mobile">
+      <a href="mailto:designantonyui@gmail.com?subject=Senior%20Product%20Designer%20role%20%E2%80%94%20%5Bcompany%5D%20(via%20antonyui.com)" class="rf-nav-cta">Let's talk</a>
+      <button type="button" class="rf-menu-btn" id="nav-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-mobile">
         <span></span><span></span><span></span>
       </button>
     </div>
   </div>
-  <div class="nav-mobile" id="nav-mobile">
-    <div class="nav-mobile-inner">
+  <div class="rf-mobile" id="nav-mobile">
+    <div class="rf-mobile-inner">
       <a href="work/index.html">Work</a>
-      <a href="#expertise">Expertise</a>
       <a href="about/index.html">About</a>
       <a href="blog/index.html">Blog</a>
-      <a href="mailto:designantonyui@gmail.com?subject=Senior%20Product%20Designer%20role%20%E2%80%94%20%5Bcompany%5D%20(via%20antonyui.com)" class="nav-mobile-cta">Let's talk →</a>
+      <a href="mailto:designantonyui@gmail.com?subject=Senior%20Product%20Designer%20role%20%E2%80%94%20%5Bcompany%5D%20(via%20antonyui.com)" class="rf-mobile-cta">Let's talk</a>
     </div>
   </div>
 </nav>
 
-<!-- HERO -->
-<main class="hero-wrap" id="main" tabindex="-1">
-  <div class="dot-bg"></div>
-  <div class="site">
-    <div class="badge"><span class="badge-dot"></span> Available · Poland / Remote EU</div>
-    <h1>
-      <strong>Senior Product Designer</strong><br>
-      <span style="color:var(--muted);font-weight:300;">design systems &amp; fintech UX.</span>
-    </h1>
-    <p class="hero-sub">I build the <span style="color:var(--orange);font-weight:500;">design-system infrastructure</span> behind fintech and B2B products — <span style="color:var(--orange);font-weight:500;">tokens, component libraries, and a handoff contract that ships</span>. Most recently Product Designer at <span style="color:var(--orange);font-weight:500;">PGWay</span>, a global payment gateway. <span style="color:var(--orange);font-weight:500;">5+ years</span> across <span style="color:var(--orange);font-weight:500;">fintech, energy, and SaaS</span>.</p>
-    <div class="hero-actions">
-      <a href="work/priwatt.html" class="btn-primary">View the priWatt case study ↗</a>
-      <a href="assets/Anton-Bozhatarnyk-CV.pdf" class="btn-ghost" download="Anton-Bozhatarnyk-CV.pdf">Download CV</a>
-      <a href="https://www.linkedin.com/in/antony-bozhatarnyk-b6068441/" class="btn-ghost" target="_blank" rel="noopener">LinkedIn ↗</a>
-    </div>
+<main id="main" tabindex="-1">
+  <div class="rf-wrap">
 
-    <!-- METRICS -->
-    <div class="metrics" style="position:relative;">
-      <span class="metrics-b" style="position:absolute;inset:0;pointer-events:none;"></span>
-      <div class="metric">
-        <div>
-          <div class="metric-label">75% faster design-to-dev delivery — one token architecture, zero guesswork (priWatt)</div>
-          <div class="metric-note">Measured on design→dev handoffs before vs. after the token system went live</div>
+    <!-- HERO -->
+    <section class="rf-hero">
+      <h1 class="rf-hero-title">
+        Senior Product Designer
+        <span>design systems &amp; B2B payments.</span>
+      </h1>
+
+      <p class="rf-hero-sub">
+        I design <strong>scalable design systems and complex B2B interfaces</strong> for payment platforms and SaaS: tokenized Figma &amp; React libraries, white-label checkout widgets, operator CRMs, and production-ready handoff contracts. Most recently at <strong>PGWay</strong> (150+ payment methods). 6+ years across fintech, energy, and SaaS.
+      </p>
+
+      <div class="rf-actions">
+        <a href="#work" class="rf-btn-primary">Explore case studies</a>
+        <a href="assets/Anton-Bozhatarnyk-CV.pdf" class="rf-btn-soft" download="Anton-Bozhatarnyk-CV.pdf">Download CV</a>
+        <a href="https://www.linkedin.com/in/antonbozhatarnyk/" class="rf-btn-soft" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+
+      <!-- 4 ROUNDED TONAL METRICS -->
+      <div class="rf-metrics">
+        <div class="rf-metric-card">
+          <div class="rf-metric-val">6+ yrs</div>
+          <div class="rf-metric-label">Product design experience</div>
+          <div class="rf-metric-note">Payments, energy, SaaS, and e-commerce</div>
+        </div>
+        <div class="rf-metric-card">
+          <div class="rf-metric-val">4</div>
+          <div class="rf-metric-label">Design systems built</div>
+          <div class="rf-metric-note">priWatt, Mission Zero, Tilray, and PGWay</div>
+        </div>
+        <div class="rf-metric-card">
+          <div class="rf-metric-val">150+</div>
+          <div class="rf-metric-label">Payment methods supported</div>
+          <div class="rf-metric-note">White-label widgets and operator CRM at PGWay</div>
+        </div>
+        <div class="rf-metric-card">
+          <div class="rf-metric-val">75%</div>
+          <div class="rf-metric-label">Faster dev handoff</div>
+          <div class="rf-metric-note">Tokenized libraries and specs for priWatt (TWNTY)</div>
         </div>
       </div>
-      <div class="metric">
+    </section>
+
+    <!-- SELECTED WORK -->
+    <section class="rf-section" id="work">
+      <div class="rf-section-head">
         <div>
-          <div class="metric-label">60% faster component builds — one company-wide system across 3+ products (TWNTY)</div>
-          <div class="metric-note">Measured on component build time after the shared system replaced per-product files</div>
+          <div class="rf-kicker">01&ensp;Selected Work</div>
+          <h2 class="rf-section-title">Systems &amp; products shipped</h2>
+        </div>
+        <p class="rf-section-lead">Flagship work across regulated payments, white-label widgets, and multi-brand design systems.</p>
+      </div>
+
+      <!-- FEATURED FULL-WIDTH CARD 1: MULTI-RAIL CASHIER -->
+      <a href="work/cashier.html" class="rf-work-featured">
+        <div class="rf-work-body">
+          <span class="rf-pill-tag"><span class="rf-pill-chip">LIVE</span> Interactive Case Study</span>
+          <h3 class="rf-work-title">Multi-Rail Cashier: White-Label Regulated Payments System</h3>
+          <p class="rf-work-desc">Failure-first deposit, withdrawal, bonus, and KYC architecture across Polish and EU rails (BLIK, Cards, Apple Pay, Google Pay, Przelewy24, Express Elixir) across 3 white-label brands and a live Storybook.</p>
+          <div class="rf-tags">
+            <span class="rf-tag">Fintech &amp; Payments</span>
+            <span class="rf-tag">67 Live Flows</span>
+            <span class="rf-tag">3 Brands × 2 Themes</span>
+            <span class="rf-tag">2026</span>
+          </div>
+          <span class="rf-work-cta">Explore interactive case study</span>
+        </div>
+        <div class="rf-work-featured-media">
+          <div class="rf-cashier-stage" data-cashier-preview aria-hidden="true">
+            <div class="rf-cashier-stage-canvas" data-cashier-canvas>
+              <span class="rf-cashier-watermark">NovaBet</span>
+              <div class="rf-cashier-trio">
+                <div class="rf-c-phone rf-c-phone--side">
+                  <div class="rf-c-bezel">
+                    <div class="rf-c-screen">
+                      <iframe title="" data-scenario="deposit-blik" src="https://anotnyui-cashier.vercel.app/?embed=1&amp;controls=0&amp;footer=0&amp;scenario=deposit-blik&amp;brand=novabet&amp;theme=light" loading="lazy" tabindex="-1"></iframe>
+                    </div>
+                  </div>
+                </div>
+                <div class="rf-c-phone">
+                  <div class="rf-c-bezel">
+                    <div class="rf-c-screen">
+                      <iframe title="" data-scenario="home-all-elements" src="https://anotnyui-cashier.vercel.app/?embed=1&amp;controls=0&amp;footer=0&amp;scenario=home-all-elements&amp;brand=novabet&amp;theme=light" loading="lazy" tabindex="-1"></iframe>
+                    </div>
+                  </div>
+                </div>
+                <div class="rf-c-phone rf-c-phone--side">
+                  <div class="rf-c-bezel">
+                    <div class="rf-c-screen">
+                      <iframe title="" data-scenario="withdrawal-in-progress-both" src="https://anotnyui-cashier.vercel.app/?embed=1&amp;controls=0&amp;footer=0&amp;scenario=withdrawal-in-progress-both&amp;brand=novabet&amp;theme=light" loading="lazy" tabindex="-1"></iframe>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- FEATURED FULL-WIDTH CARD 2: PRIWATT -->
+      <a href="work/priwatt.html" class="rf-work-featured">
+        <div class="rf-work-body">
+          <span class="rf-pill-tag"><span class="rf-pill-chip">LIVE</span> Design-to-dev handoff, CleanTech</span>
+          <h3 class="rf-work-title">priWatt: Design System from Brand Book to Production</h3>
+          <p class="rf-work-desc">Turned an agency brand book into a production-ready three-tier token architecture, typography scale, responsive grid, and component library, cutting design-to-dev delivery time by 75%.</p>
+          <div class="rf-tags">
+            <span class="rf-tag">Figma &amp; Tokens</span>
+            <span class="rf-tag">Token Studio</span>
+            <span class="rf-tag">DesignOps</span>
+            <span class="rf-tag">2024–2026</span>
+          </div>
+          <span class="rf-work-cta">Read case study</span>
+        </div>
+        <div class="rf-work-featured-media">
+          <img width="1920" height="1080" src="assets/images/priwatt-configurator-tablet.webp" alt="priWatt PV Configurator on iPad" loading="lazy" decoding="async" style="object-position: center top;">
+        </div>
+      </a>
+
+      <!-- COMPACT NDA TEASER ROW 3: PGWAY -->
+      <article class="rf-nda-teaser">
+        <div class="rf-nda-teaser-copy">
+          <div class="rf-pill-tag rf-nda-teaser-meta">
+            <svg class="rf-nda-lock" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span class="rf-pill-chip">NDA</span>
+            <span>Walkthrough on call</span>
+          </div>
+          <h3 class="rf-nda-teaser-title">PGWay: Operator CRM &amp; White-Label Checkout Ecosystem</h3>
+          <p class="rf-nda-teaser-desc">End-to-end payment platform serving 150+ payment methods, self-serve widget editors, smart routing rules, and high-density operator back-office tables.</p>
+        </div>
+        <a href="mailto:designantonyui@gmail.com?subject=Senior%20Product%20Designer%20role%20%E2%80%94%20%5Bcompany%5D%20(via%20antonyui.com)" class="rf-btn-soft rf-nda-teaser-cta">
+          Request walkthrough</a>
+      </article>
+
+    </section>
+
+    <!-- EXPERTISE -->
+    <section class="rf-section" id="expertise" data-rf-carousel>
+      <div class="rf-section-head">
+        <div>
+          <div class="rf-kicker">02&ensp;Expertise</div>
+          <h2 class="rf-section-title">Systems thinking with product ownership</h2>
+        </div>
+        <div class="rf-carousel-bar">
+          <p class="rf-section-lead" style="max-width: 68ch;">I own design systems and complex B2B flows end-to-end—working independently from ambiguous problems to shipped code that drives product outcomes.</p>
+          <div class="rf-carousel-ctrl">
+            <span class="rf-carousel-count" data-carousel-count>01 / 04</span>
+            <div class="rf-carousel-btns">
+              <button class="rf-carousel-btn" type="button" data-carousel-prev aria-label="Previous expertise area">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <button class="rf-carousel-btn" type="button" data-carousel-next aria-label="Next expertise area">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="metric">
+
+      <div class="rf-bento-grid" data-carousel-track>
+
+        <!-- CARD 01 (COMPACT): ARCHITECTURE — Smooth Continuous Vertical Wheel -->
+        <article class="rf-bento-card rf-bento-card--compact" data-wheel-card>
+          <div class="rf-bento-stage rf-cb-stage rf-cb-stage--compact" aria-hidden="true">
+            <div class="rf-cb-wheel rf-cb-wheel--live" data-wheel-ring>
+              <span class="rf-cb-arrow rf-cb-arrow--left" aria-hidden="true">▶</span>
+              <span class="rf-cb-arrow rf-cb-arrow--right" aria-hidden="true">◀</span>
+
+              <div class="rf-cb-wheel-item" data-wheel-item="0" data-offset="-2">
+                <span class="rf-cb-slot-dot" style="background:#94A3B8;"></span>
+                <span class="rf-cb-slot-name">Brand Book</span>
+                <span class="rf-cb-wheel-tag">guidelines</span>
+              </div>
+              <div class="rf-cb-wheel-item" data-wheel-item="1" data-offset="-1">
+                <span class="rf-cb-slot-dot" style="background:#006EFF;"></span>
+                <span class="rf-cb-slot-name">Figma Tokens</span>
+                <span class="rf-cb-wheel-tag">Token Studio</span>
+              </div>
+              <div class="rf-cb-wheel-item is-center" data-wheel-item="2" data-offset="0">
+                <span class="rf-cb-spark" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" fill="currentColor"/></svg>
+                </span>
+                <span class="rf-cb-slot-name">One Core Library</span>
+                <span class="rf-cb-wheel-tag">0 forks</span>
+              </div>
+              <div class="rf-cb-wheel-item" data-wheel-item="3" data-offset="1">
+                <span class="rf-cb-slot-dot" style="background:#16A34A;"></span>
+                <span class="rf-cb-slot-name">React UI</span>
+                <span class="rf-cb-wheel-tag">Storybook</span>
+              </div>
+              <div class="rf-cb-wheel-item" data-wheel-item="4" data-offset="2">
+                <span class="rf-cb-slot-dot" style="background:#6366F1;"></span>
+                <span class="rf-cb-slot-name">Multi-Theme</span>
+                <span class="rf-cb-wheel-tag">overrides</span>
+              </div>
+            </div>
+          </div>
+          <div class="rf-bento-body">
+            <div class="rf-p-kicker"><span class="rf-p-num">01</span><span>Architecture</span></div>
+            <h3 class="rf-bento-title">Scalable Core Systems</h3>
+            <p class="rf-bento-desc">Turn brand guidelines or fragmented UI into one core library aligned across Figma and React. Tokenized for multiple brands and themes—zero forks, predictable overrides, documented in Token Studio and Storybook.</p>
+          </div>
+        </article>
+
+        <!-- CARD 02 (COMPACT): DESIGNOPS — Aligned Bracketed Hub + Running Waves -->
+        <article class="rf-bento-card rf-bento-card--compact">
+          <div class="rf-bento-stage rf-cb-stage rf-cb-stage--compact rf-cb-hub-stage" aria-hidden="true">
+            <div class="rf-cb-orbit">
+              <svg class="rf-cb-rails-svg" viewBox="0 0 312 164" fill="none" preserveAspectRatio="none">
+                <path d="M 44 29 C 88 29, 92 56, 132 56" class="rf-cb-rail" />
+                <path d="M 44 95 C 88 95, 92 68, 132 68" class="rf-cb-rail" />
+                <path d="M 268 29 C 224 29, 220 56, 180 56" class="rf-cb-rail" />
+                <path d="M 268 95 C 224 95, 220 68, 180 68" class="rf-cb-rail" />
+                <path d="M 44 29 C 88 29, 92 56, 132 56" pathLength="100" class="rf-cb-wave" style="--cb-dur:2.9s;--cb-delay:0s;" />
+                <path d="M 44 95 C 88 95, 92 68, 132 68" pathLength="100" class="rf-cb-wave" style="--cb-dur:3.3s;--cb-delay:-1.4s;" />
+                <path d="M 268 29 C 224 29, 220 56, 180 56" pathLength="100" class="rf-cb-wave" style="--cb-dur:3.1s;--cb-delay:-0.7s;" />
+                <path d="M 268 95 C 224 95, 220 68, 180 68" pathLength="100" class="rf-cb-wave" style="--cb-dur:2.7s;--cb-delay:-2.1s;" />
+              </svg>
+
+              <span class="rf-cb-node rf-cb-node--tl" title="Figma">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5z"/><path d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2z"/><path d="M12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0z"/><path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5a3.5 3.5 0 1 1-7 0z"/><path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z"/></svg>
+              </span>
+              <span class="rf-cb-node rf-cb-node--bl"><code>{}</code></span>
+              <span class="rf-cb-node rf-cb-node--tr">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </span>
+              <span class="rf-cb-node rf-cb-node--br">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+              </span>
+
+              <div class="rf-cb-hub">
+                <span class="rf-cb-bracket rf-cb-bracket--tl"></span>
+                <span class="rf-cb-bracket rf-cb-bracket--tr"></span>
+                <span class="rf-cb-bracket rf-cb-bracket--bl"></span>
+                <span class="rf-cb-bracket rf-cb-bracket--br"></span>
+                <div class="rf-cb-hub-core rf-cb-glow-box">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.7 9.3L22 12L14.7 14.7L12 22L9.3 14.7L2 12L9.3 9.3L12 2Z" fill="url(#cbSparkGrad)"/><defs><linearGradient id="cbSparkGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#006EFF"/><stop offset="1" stop-color="#60A5FA"/></linearGradient></defs></svg>
+                </div>
+              </div>
+
+              <div class="rf-cb-hub-pill rf-cb-glow-box">
+                <span class="rf-cb-pulse-dot"></span>
+                <span>CONTRACTS SYNCED</span>
+              </div>
+            </div>
+          </div>
+          <div class="rf-bento-body">
+            <div class="rf-p-kicker"><span class="rf-p-num">02</span><span>DesignOps</span></div>
+            <h3 class="rf-bento-title">Predictable Dev Handoff</h3>
+            <p class="rf-bento-desc">Consolidate duplicate components, define complete states, and agree on clear handoff contracts. Developers build straight from specs instead of chasing missing details in Slack.</p>
+          </div>
+        </article>
+
+        <!-- CARD 03 (COMPACT): COMPLEX UI — Airy Smart Routing + Aligned Waves & Smooth Cycling -->
+        <article class="rf-bento-card rf-bento-card--compact" data-route-card>
+          <div class="rf-bento-stage rf-cb-stage rf-cb-stage--compact rf-cb-route-stage" aria-hidden="true">
+            <div class="rf-cb-route-scene" data-route-scene>
+              <div class="rf-cb-route-diagram" data-route-diagram>
+                <svg class="rf-cb-rails-svg" data-route-svg viewBox="0 0 288 114" fill="none" preserveAspectRatio="none">
+                  <path d="M 84 57 C 104 57, 104 17, 124 17" class="rf-cb-rail" data-route-rail="0" />
+                  <path d="M 84 57 L 124 57" class="rf-cb-rail" data-route-rail="1" />
+                  <path d="M 84 57 C 104 57, 104 97, 124 97" class="rf-cb-rail" data-route-rail="2" />
+                  <path d="M 84 57 C 104 57, 104 17, 124 17" pathLength="100" class="rf-cb-wave rf-cb-wave--subtle" data-route-wave="0" style="--cb-dur:3.4s;--cb-delay:-0.8s;" />
+                  <path d="M 84 57 L 124 57" pathLength="100" class="rf-cb-wave rf-cb-wave--primary" data-route-wave="1" style="--cb-dur:2.2s;--cb-delay:0s;" />
+                  <path d="M 84 57 C 104 57, 104 97, 124 97" pathLength="100" class="rf-cb-wave rf-cb-wave--subtle" data-route-wave="2" style="--cb-dur:3.0s;--cb-delay:-1.7s;" />
+                </svg>
+
+                <div class="rf-cb-route-source" data-route-source>
+                  <span class="rf-cb-slot-dot" style="background:#006EFF;"></span>
+                  <span>EU Card</span>
+                </div>
+
+                <div class="rf-cb-route-targets" data-route-ring>
+                  <div class="rf-cb-route-pill" data-route-item="0" data-pos="0">
+                    <span class="rf-cb-slot-dot" style="background:#94A3B8;"></span>
+                    <span class="rf-cb-route-name">Legacy</span>
+                    <span class="rf-cb-route-metric">82.0%</span>
+                  </div>
+                  <div class="rf-cb-route-pill is-center" data-route-item="1" data-pos="1">
+                    <span class="rf-cb-slot-dot" style="background:var(--green);"></span>
+                    <span class="rf-cb-route-name">Primary PSP</span>
+                    <span class="rf-cb-route-metric">98.4%</span>
+                  </div>
+                  <div class="rf-cb-route-pill" data-route-item="2" data-pos="2">
+                    <span class="rf-cb-slot-dot" style="background:#64748B;"></span>
+                    <span class="rf-cb-route-name">Fallback</span>
+                    <span class="rf-cb-route-metric">94.1%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="rf-cb-status-pill" data-route-status>
+                <span class="rf-cb-pulse-dot"></span>
+                <span data-route-status-text>SMART ROUTE · 98.4%</span>
+              </div>
+            </div>
+          </div>
+          <div class="rf-bento-body">
+            <div class="rf-p-kicker"><span class="rf-p-num">03</span><span>Complex UI</span></div>
+            <h3 class="rf-bento-title">Complex B2B Interfaces</h3>
+            <p class="rf-bento-desc">Most design systems break on heavy B2B screens. I apply mine to high-stakes operational tools—merchant dashboards, widget editors, rule builders, routing, and data tables built for speed and clarity.</p>
+          </div>
+        </article>
+
+        <!-- CARD 04 (COMPACT): PROTOTYPING — Airy State Prototype + Subpixel Rails & Continuous Cycle -->
+        <article class="rf-bento-card rf-bento-card--compact" data-proto-card>
+          <div class="rf-bento-stage rf-cb-stage rf-cb-stage--compact rf-cb-proto-stage" data-proto-stage>
+            <div class="rf-cb-proto-scene" data-proto-scene>
+              <svg class="rf-cb-rails-svg" data-proto-svg viewBox="0 0 308 164" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M 48 26 C 48 56, 136 44, 136 68" class="rf-cb-rail" data-proto-rail="idle" />
+                <path d="M 114 26 C 114 50, 148 44, 148 68" class="rf-cb-rail" data-proto-rail="retry" />
+                <path d="M 192 26 C 192 50, 160 44, 160 68" class="rf-cb-rail" data-proto-rail="fallback" />
+                <path d="M 260 26 C 260 56, 172 44, 172 68" class="rf-cb-rail" data-proto-rail="done" />
+                <path d="M 154 102 L 154 134" class="rf-cb-rail" data-proto-stem-rail />
+                <path d="M 48 26 C 48 56, 136 44, 136 68" pathLength="100" class="rf-cb-wave rf-cb-proto-wave" data-proto-wave="idle" style="--cb-dur:2.7s;--cb-delay:0s;" />
+                <path d="M 114 26 C 114 50, 148 44, 148 68" pathLength="100" class="rf-cb-wave rf-cb-proto-wave is-active" data-proto-wave="retry" style="--cb-dur:2.1s;--cb-delay:-0.5s;" />
+                <path d="M 192 26 C 192 50, 160 44, 160 68" pathLength="100" class="rf-cb-wave rf-cb-proto-wave" data-proto-wave="fallback" style="--cb-dur:2.5s;--cb-delay:-1.1s;" />
+                <path d="M 260 26 C 260 56, 172 44, 172 68" pathLength="100" class="rf-cb-wave rf-cb-proto-wave" data-proto-wave="done" style="--cb-dur:2.3s;--cb-delay:-0.3s;" />
+                <path d="M 154 102 L 154 134" pathLength="100" class="rf-cb-wave rf-cb-wave--primary" data-proto-stem-wave style="--cb-dur:2.1s;--cb-delay:-0.9s;" />
+              </svg>
+
+              <div class="rf-cb-proto-tabs" role="group" aria-label="Prototype payment state">
+                <button type="button" class="rf-cb-proto-tab" data-proto-state="idle" aria-pressed="false">Idle</button>
+                <button type="button" class="rf-cb-proto-tab is-active" data-proto-state="retry" aria-pressed="true">Retry</button>
+                <button type="button" class="rf-cb-proto-tab" data-proto-state="fallback" aria-pressed="false">Fallback</button>
+                <button type="button" class="rf-cb-proto-tab" data-proto-state="done" aria-pressed="false">Done</button>
+              </div>
+
+              <div class="rf-cb-focus-pill rf-cb-glow-box rf-cb-proto-preview" data-proto-preview>
+                <span class="rf-cb-proto-indicator is-retry" data-proto-indicator aria-hidden="true"></span>
+                <span class="rf-cb-focus-name" data-proto-label>Retry 2/3</span>
+                <span class="rf-cb-proto-chip is-retry" data-proto-chip>→ fallback</span>
+              </div>
+
+              <div class="rf-cb-status-pill rf-cb-proto-code" data-proto-code-pill aria-live="polite">
+                <span class="rf-cb-proto-code-dot is-retry" data-proto-code-dot aria-hidden="true"></span>
+                <span data-proto-code>state="retry" attempt={2}</span>
+              </div>
+            </div>
+          </div>
+          <div class="rf-bento-body">
+            <div class="rf-p-kicker"><span class="rf-p-num">04</span><span>Prototyping</span></div>
+            <h3 class="rf-bento-title">Prototypes in Real Code</h3>
+            <p class="rf-bento-desc">Interactive prototypes in code—built faster with AI—to test component behavior and real logic like async states, retries, errors, and fallbacks with engineering before dev tickets are written.</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="rf-section">
+      <div class="rf-section-head">
         <div>
-          <div class="metric-label">5+ years shipping products in fintech, energy, and SaaS — that scale without breaking</div>
-          <div class="metric-note">Fintech (PGWay, payments) · energy (priWatt) · SaaS · logistics</div>
+          <div class="rf-kicker">03&ensp;Recommendations</div>
+          <h2 class="rf-section-title">What teams say</h2>
         </div>
       </div>
-    </div>
+
+      <div class="rf-quote-grid" data-shared-recommendations>
+        <article class="rf-quote-card">
+          <p class="rf-quote-text">&ldquo;<strong>He doesn't just design screens, he builds systems. Literally.</strong> He can lead small teams, guide junior designers, and organize workflows in a way that keeps everyone aligned and productive without losing his own focus on design excellence.&rdquo;</p>
+          <div class="rf-quote-author">
+            <div class="rf-quote-name">Alyona Gorbach</div>
+            <div class="rf-quote-role">IT Project Manager, Web Applications &amp; Integrations</div>
+          </div>
+        </article>
+
+        <article class="rf-quote-card">
+          <p class="rf-quote-text">&ldquo;<strong>I was impressed by how quickly he was able to onboard, understand the product, and become an independent contributor.</strong> A reliable, collaborative, and motivated designer.&rdquo;</p>
+          <div class="rf-quote-author">
+            <div class="rf-quote-name">Kateryna Tkachenko</div>
+            <div class="rf-quote-role">Product Design Team Lead, Fintech (B2B/B2C)</div>
+          </div>
+        </article>
+
+        <article class="rf-quote-card">
+          <p class="rf-quote-text">&ldquo;<strong>His ability to structure and prepare designs thoughtfully has significantly supported developers</strong>, saving time and creating smoother workflows for both the team and the business.&rdquo;</p>
+          <div class="rf-quote-author">
+            <div class="rf-quote-name">Oleksii Tymchenko</div>
+            <div class="rf-quote-role">Management &amp; Marketing, Cross-functional partner</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CLOSING CTA -->
+    <section class="rf-section rf-section--tight" id="about">
+      <div class="rf-cta-band rf-cta-band--sky">
+        <div class="rf-cta-status">
+          <span class="rf-status-dot" aria-hidden="true"></span>
+          <span>Open to senior roles</span>
+        </div>
+        <div class="rf-cta-band-copy">
+          <h2 class="rf-cta-band-title">Let's build something clear and scalable.</h2>
+          <p class="rf-cta-band-desc">6+ years designing scalable design systems, B2B payment interfaces, and design-to-code handoff workflows.</p>
+        </div>
+        <div class="rf-actions">
+          <a href="mailto:designantonyui@gmail.com?subject=Senior%20Product%20Designer%20role%20%E2%80%94%20%5Bcompany%5D%20(via%20antonyui.com)" class="rf-btn-primary">Email me</a>
+          <a href="assets/Anton-Bozhatarnyk-CV.pdf" class="rf-btn-soft" download="Anton-Bozhatarnyk-CV.pdf">Download CV</a>
+          <a href="https://www.linkedin.com/in/antonbozhatarnyk/" class="rf-btn-soft" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+        <div class="rf-cta-foot">
+          <span>Poznań, Poland (CET)</span>
+          <span>Remote across EU</span>
+          <span>EU work authorized</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="rf-footer">
+      <div class="rf-footer-inner">
+        <span>© <span data-current-year>2026</span> Anton Bozhatarnyk</span>
+        <div class="rf-footer-links">
+          <a href="mailto:designantonyui@gmail.com?subject=Senior%20Product%20Designer%20role%20%E2%80%94%20%5Bcompany%5D%20(via%20antonyui.com)">Email</a>
+          <a href="https://www.linkedin.com/in/antonbozhatarnyk/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </footer>
   </div>
 </main>
 
-<!-- WORK -->
-<div class="section" id="work">
-  <div class="site">
-    <h2 class="section-label">Selected Work</h2>
-    <div class="grid-outer" style="position:relative;">
-      <span class="grid-outer-b" style="position:absolute;inset:0;pointer-events:none;"></span>
-      <div class="work-grid">
+<script>
+(function () {
+  var stage = document.querySelector('[data-cashier-preview]');
+  var canvas = document.querySelector('[data-cashier-canvas]');
+  if (!stage || !canvas) return;
+  function fit() {
+    var scale = stage.clientWidth / 960;
+    canvas.style.transform = 'scale(' + scale + ')';
+  }
+  fit();
+  if ('ResizeObserver' in window) new ResizeObserver(fit).observe(stage);
+  else window.addEventListener('resize', fit);
 
-        <!-- PRIWATT — FEATURED -->
-        <a href="work/priwatt.html" class="work-card featured"><span class="wc-b"></span>
-          <div class="work-card-preview">
-            <img width="1920" height="1080" src="assets/images/priwatt-configurator-tablet.webp" alt="priWatt PV Configurator on iPad — guided solar system builder" style="width:100%; height:100%; object-fit:cover; object-position:center top; display:block;">
-          </div>
-          <span class="work-tag">FEATURED · CASE STUDY</span>
-          <span class="work-arrow" aria-hidden="true">↗</span>
-          <h3 class="work-title">priWatt — Design System from Brand Book to Production</h3>
-          <div class="work-desc">Turned an agency brand book into a production-ready design system — three-tier token architecture, typography scale, responsive grid, and a component library that reduced design-to-dev delivery time by 75%.</div>
-          <div class="work-meta">
-            <span class="work-pill">Design System</span>
-            <span class="work-pill">Token Studio</span>
-            <span class="work-pill">Figma</span>
-            <span class="work-pill">DesignOps</span>
-            <span class="work-pill">2024–present</span>
-          </div>
-        </a>
+  var iframes = stage.querySelectorAll('iframe[data-scenario]');
+  function getTheme() {
+    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+  function syncTheme() {
+    var theme = getTheme();
+    iframes.forEach(function (ifr) {
+      if (ifr.contentWindow) {
+        ifr.contentWindow.postMessage({
+          type: 'cashier-set',
+          brand: 'novabet',
+          theme: theme,
+          scenario: ifr.getAttribute('data-scenario')
+        }, '*');
+      }
+    });
+  }
+  iframes.forEach(function (ifr) {
+    ifr.addEventListener('load', syncTheme);
+  });
+  if ('MutationObserver' in window) {
+    new MutationObserver(syncTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  }
+})();
 
-        <!-- PGWAY — UNDER NDA -->
-        <div class="work-card featured"><span class="wc-b"></span>
-          <div class="work-card-preview" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:var(--bg2);">
-            <span style="font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--orange);text-transform:uppercase;border:1px solid var(--orange-border);background:var(--orange-dim);padding:4px 12px;">Fintech · Under NDA</span>
-            <span style="font-size:12px;letter-spacing:.06em;color:var(--faint);text-transform:uppercase;">Scope available on request</span>
-          </div>
-          <span class="work-tag">FINTECH · PAYMENT GATEWAY</span>
-          <h3 class="work-title">PGWay — Design System on a Compliance-Heavy Platform</h3>
-          <div class="work-desc">Product design and design system ownership on a global payment gateway serving 150+ payment methods. Under NDA — scope, process and outcomes available on request.</div>
-          <div class="work-meta">
-            <span class="work-pill">Fintech</span>
-            <span class="work-pill">Payments</span>
-            <span class="work-pill">Design System</span>
-            <span class="work-pill">2026</span>
-          </div>
-        </div>
+(function () {
+  var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var CHECK_SVG = '<svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5L6.5 11.5L12.5 5"/></svg>';
 
+  /* Card 01: Continuous silky physical 5-item vertical wheel (stationary arrows) */
+  var wheelCard = document.querySelector('[data-wheel-card]');
+  if (wheelCard) {
+    var wheelItems = Array.prototype.slice.call(wheelCard.querySelectorAll('[data-wheel-item]'));
+    var wheelCenter = 2;
+    var wheelTimer = null;
+    var wheelPaused = false;
 
-      </div>
-    </div>
-    <a href="work/index.html" class="btn-ghost" style="margin-top:24px;">View all work →</a>
-  </div>
-</div>
+    function stepWheel(nextCenter) {
+      var prevCenter = wheelCenter;
+      wheelCenter = nextCenter;
+      wheelItems.forEach(function (el, idx) {
+        var oldOff = ((idx - prevCenter + 7) % 5) - 2;
+        var newOff = ((idx - wheelCenter + 7) % 5) - 2;
+        var wrapping = Math.abs(newOff - oldOff) > 1;
+        if (wrapping) el.classList.add('is-wrapping');
+        el.setAttribute('data-offset', String(newOff));
+        el.classList.toggle('is-center', newOff === 0);
+        if (wrapping) {
+          window.requestAnimationFrame(function () {
+            window.requestAnimationFrame(function () {
+              el.classList.remove('is-wrapping');
+            });
+          });
+        }
+      });
+    }
 
-<!-- EXPERTISE -->
-<div class="section" id="expertise">
-  <div class="site">
-    <h2 class="section-label">Expertise</h2>
-    <div class="grid-outer" style="position:relative;">
-      <span class="grid-outer-b" style="position:absolute;inset:0;pointer-events:none;"></span>
-      <div class="exp-grid">
-        <div class="exp-card"><span class="ec-b"></span>
-          <div class="exp-num">01</div>
-          <h3 class="exp-title">Scalable Design Systems</h3>
-          <div class="exp-desc">Token architecture, component libraries, and documentation that bridge design & engineering. Built on Figma + Token Studio with multi-brand support.</div>
-        </div>
-        <div class="exp-card"><span class="ec-b"></span>
-          <div class="exp-num">02</div>
-          <h3 class="exp-title">DesignOps & Process</h3>
-          <div class="exp-desc">Backlog refinement, handoff optimisation, and workflow tooling. Cut component build time by 60% across 3+ products by rebuilding the architecture from scratch.</div>
-        </div>
-        <div class="exp-card"><span class="ec-b"></span>
-          <div class="exp-num">03</div>
-          <h3 class="exp-title">Fintech & Complex B2B UX</h3>
-          <div class="exp-desc">Large-scale fintech platforms, compliance-sensitive flows, and dense back-office interfaces. Turning complex operational data into clear, usable interfaces for power users.</div>
-        </div>
-        <div class="exp-card"><span class="ec-b"></span>
-          <div class="exp-num">04</div>
-          <h3 class="exp-title">Product Strategy</h3>
-          <div class="exp-desc">Discovery, user research, and stakeholder alignment across fintech, energy, SaaS, and logistics. Working upstream of design to shape what gets built.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+    if (!reducedMotion && wheelItems.length === 5) {
+      wheelTimer = window.setInterval(function () {
+        if (wheelPaused) return;
+        stepWheel((wheelCenter + 1) % 5);
+      }, 2400);
+      wheelCard.addEventListener('mouseenter', function () { wheelPaused = false; });
+    }
+  }
 
-<!-- TESTIMONIALS -->
-<div class="section">
-  <div class="site">
-    <h2 class="section-label">What people say</h2>
-    <div class="quote-grid">
-      <div class="quote-card"><span class="qc-b"></span>
-        <div class="quote-text">"He doesn't just design screens — he builds systems. Literally. … He can lead small teams, guide junior designers, and organize workflows in a way that keeps everyone aligned and productive — without losing his own focus on design excellence."</div>
-        <div class="quote-author">
-          <div class="quote-name">Alyona Gorbach</div>
-          <div class="quote-role">IT Project Manager · Web Applications &amp; Integrations — managed Anton directly</div>
-        </div>
-      </div>
-      <div class="quote-card"><span class="qc-b"></span>
-        <div class="quote-text">"I was impressed by how quickly he was able to onboard, understand the product, and become an independent contributor — especially considering that fintech wasn't his primary background. … A reliable, collaborative, and motivated designer who would be a valuable addition to any product team."</div>
-        <div class="quote-author">
-          <div class="quote-name">Kateryna Tkachenko</div>
-          <div class="quote-role">Senior Product Designer · Fintech (B2B/B2C) — managed Anton directly</div>
-        </div>
-      </div>
-      <div class="quote-card"><span class="qc-b"></span>
-        <div class="quote-text">"His ability to structure and prepare designs thoughtfully has significantly supported developers, saving time and creating smoother workflows for both the team and the business."</div>
-        <div class="quote-author">
-          <div class="quote-name">Oleksii Tymchenko</div>
-          <div class="quote-role">Management &amp; Marketing — worked on the same team</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+  /* Card 03: Subpixel SVG route lines + continuous silky vertical route cycling */
+  var routeCard = document.querySelector('[data-route-card]');
+  if (routeCard) {
+    var routeDiagram = routeCard.querySelector('[data-route-diagram]');
+    var routeSvg = routeCard.querySelector('[data-route-svg]');
+    var routeSource = routeCard.querySelector('[data-route-source]');
+    var routeRing = routeCard.querySelector('[data-route-ring]');
+    var routeItems = Array.prototype.slice.call(routeCard.querySelectorAll('[data-route-item]'));
+    var routeStatusText = routeCard.querySelector('[data-route-status-text]');
+    var ROUTE_STATUSES = ['BYPASS ROUTE · 82.0%', 'SMART ROUTE · 98.4%', 'FAILOVER · 94.1%'];
+    var SLOT_Y = [17, 57, 97];
+    var routeCenter = 1;
 
-<!-- ABOUT -->
-<div class="section" id="about" style="border-bottom:none;">
-  <div class="site">
-    <h2 class="section-label">About</h2>
-    <div class="about-grid">
-      <div class="about-text">
-        <p>I'm <strong>Anton</strong>, a Senior Product Designer with <strong>5+ years</strong> shipping digital products across <strong>fintech, energy, and B2B SaaS</strong>. My focus is the infrastructure layer — design systems and DesignOps that let teams move fast without breaking consistency.</p>
-        <p>Most recently I was Product Designer at <strong>PGWay</strong>, a global payment gateway (150+ payment methods), where I owned product design and the design system on a large, compliance-sensitive platform. Before that, three years at <strong>TWNTY Ventures</strong> (Germany) on clients including priWatt, Mission Zero, and Tilray — and earlier, dashboard and CMS products with Natanek Iberia in Barcelona. Based in Poland — open to remote EU roles and relocation.</p>
-        <div class="hero-actions" style="margin-top:8px;">
-          <a href="mailto:designantonyui@gmail.com?subject=Senior%20Product%20Designer%20role%20%E2%80%94%20%5Bcompany%5D%20(via%20antonyui.com)" class="btn-primary">Let's talk →</a>
-          <a href="about/index.html" class="btn-ghost">More about me →</a>
-        </div>
-      </div>
-      <div>
-        <div class="aside-outer" style="position:relative;">
-          <span class="aside-outer-b" style="position:absolute;inset:0;pointer-events:none;"></span>
-          <div class="aside-card"><div class="aside-label">Location</div><div class="aside-val">Poland · open to EU remote &amp; relocation</div></div>
-          <div class="aside-card"><div class="aside-label">Tools</div><div class="aside-val">Figma · Token Studio · Framer · Jira · ClickUp · Miro</div></div>
-          <div class="aside-card"><div class="aside-label">Specialisation</div><div class="aside-val">Design Systems · Fintech UX · B2B SaaS</div></div>
-          <div class="aside-card"><div class="aside-label">Languages</div><div class="aside-val">English · Ukrainian · Russian · Polish</div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+    function layoutRouteSvg() {
+      if (!routeDiagram || !routeSvg || !routeSource || !routeRing) return;
+      var dr = routeDiagram.getBoundingClientRect();
+      if (!dr.width || !dr.height) return;
+      var sr = routeSource.getBoundingClientRect();
+      var tr = routeRing.getBoundingClientRect();
+      var w = Math.round(dr.width);
+      var h = Math.round(dr.height);
+      var x1 = +(sr.right - dr.left - 1).toFixed(1);
+      var y1 = +((sr.top + sr.bottom) / 2 - dr.top).toFixed(1);
+      var x2 = +(tr.left - dr.left + 1).toFixed(1);
+      var mx = +((x1 + x2) / 2).toFixed(1);
+      routeSvg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+      SLOT_Y.forEach(function (targetY, idx) {
+        var ty = +(tr.top - dr.top + targetY).toFixed(1);
+        var d = Math.abs(ty - y1) < 1
+          ? 'M ' + x1 + ' ' + y1 + ' L ' + x2 + ' ' + ty
+          : 'M ' + x1 + ' ' + y1 + ' C ' + mx + ' ' + y1 + ', ' + mx + ' ' + ty + ', ' + x2 + ' ' + ty;
+        var rail = routeSvg.querySelector('[data-route-rail="' + idx + '"]');
+        var wave = routeSvg.querySelector('[data-route-wave="' + idx + '"]');
+        if (rail) rail.setAttribute('d', d);
+        if (wave) wave.setAttribute('d', d);
+      });
+    }
 
-<!-- FOOTER -->
-<footer>
-  <div class="footer-inner">
-    <div class="footer-copy">© 2026 · Anton Bozhatarnyk</div>
-    <div class="footer-status"><span class="footer-status-pill"><span class="footer-status-dot"></span>Available · Poland / Remote EU</span></div>
-    <div class="footer-links">
-      <a href="mailto:designantonyui@gmail.com?subject=Senior%20Product%20Designer%20role%20%E2%80%94%20%5Bcompany%5D%20(via%20antonyui.com)">Email</a>
-      <a href="https://www.linkedin.com/in/antony-bozhatarnyk-b6068441/" target="_blank" rel="noopener">LinkedIn</a>
-    </div>
-  </div>
-</footer>
+    function stepRoutes(nextCenter) {
+      var prevCenter = routeCenter;
+      routeCenter = nextCenter;
+      routeItems.forEach(function (el, idx) {
+        var oldPos = (idx - prevCenter + 4) % 3;
+        var newPos = (idx - routeCenter + 4) % 3;
+        var wrapping = Math.abs(newPos - oldPos) > 1;
+        if (wrapping) el.classList.add('is-wrapping');
+        el.setAttribute('data-pos', String(newPos));
+        el.classList.toggle('is-center', newPos === 1);
+        if (wrapping) {
+          window.requestAnimationFrame(function () {
+            window.requestAnimationFrame(function () {
+              el.classList.remove('is-wrapping');
+            });
+          });
+        }
+      });
+      if (routeStatusText) {
+        routeStatusText.textContent = ROUTE_STATUSES[routeCenter];
+      }
+    }
+
+    layoutRouteSvg();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutRouteSvg);
+    if ('ResizeObserver' in window && routeDiagram) new ResizeObserver(layoutRouteSvg).observe(routeDiagram);
+
+    if (!reducedMotion && routeItems.length === 3) {
+      window.setInterval(function () {
+        stepRoutes((routeCenter + 1) % 3);
+      }, 2600);
+    }
+  }
+
+  /* Card 04: Exact chip-centered SVG lines + continuous ambient cycling + click override */
+  var protoStage = document.querySelector('[data-proto-stage]');
+  if (!protoStage) return;
+  var protoScene = protoStage.querySelector('[data-proto-scene]');
+  var protoSvg = protoStage.querySelector('[data-proto-svg]');
+  var previewEl = protoStage.querySelector('[data-proto-preview]');
+  var codePillEl = protoStage.querySelector('[data-proto-code-pill]');
+  var ORDER = ['idle', 'retry', 'fallback', 'done'];
+  var STATES = {
+    idle: { label: 'Ready to pay', chip: '€120', code: 'state="idle"' },
+    retry: { label: 'Retry 2/3', chip: '→ fallback', code: 'state="retry" attempt={2}' },
+    fallback: { label: 'Backup rail', chip: 'auto', code: 'state="fallback"' },
+    done: { label: 'Confirmed', chip: '200 OK', code: 'state="done" status={200}' }
+  };
+  var tabs = Array.prototype.slice.call(protoStage.querySelectorAll('[data-proto-state]'));
+  var waves = protoStage.querySelectorAll('[data-proto-wave]');
+  var indicator = protoStage.querySelector('[data-proto-indicator]');
+  var labelEl = protoStage.querySelector('[data-proto-label]');
+  var chipEl = protoStage.querySelector('[data-proto-chip]');
+  var codeDotEl = protoStage.querySelector('[data-proto-code-dot]');
+  var codeEl = protoStage.querySelector('[data-proto-code]');
+  var currentProto = 'retry';
+  var pauseUntil = 0;
+
+  function layoutProtoSvg() {
+    if (!protoScene || !protoSvg || !previewEl || !codePillEl) return;
+    var sr = protoScene.getBoundingClientRect();
+    if (!sr.width || !sr.height) return;
+    var pr = previewEl.getBoundingClientRect();
+    var cr = codePillEl.getBoundingClientRect();
+    var w = Math.round(sr.width);
+    var h = Math.round(sr.height);
+    var px = +((pr.left + pr.right) / 2 - sr.left).toFixed(1);
+    var pyTop = +(pr.top - sr.top + 1).toFixed(1);
+    var pyBot = +(pr.bottom - sr.top - 1).toFixed(1);
+    var cyTop = +(cr.top - sr.top + 1).toFixed(1);
+    protoSvg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+
+    var offsets = [-21, -7, 7, 21];
+    tabs.forEach(function (btn, idx) {
+      var key = btn.getAttribute('data-proto-state');
+      var br = btn.getBoundingClientRect();
+      var x1 = +((br.left + br.right) / 2 - sr.left).toFixed(1);
+      var y1 = +(br.bottom - sr.top - 1).toFixed(1);
+      var x2 = +(px + offsets[idx]).toFixed(1);
+      var cy1 = +(y1 + (pyTop - y1) * 0.56).toFixed(1);
+      var cy2 = +(y1 + (pyTop - y1) * 0.42).toFixed(1);
+      var d = 'M ' + x1 + ' ' + y1 + ' C ' + x1 + ' ' + cy1 + ', ' + x2 + ' ' + cy2 + ', ' + x2 + ' ' + pyTop;
+      var rail = protoSvg.querySelector('[data-proto-rail="' + key + '"]');
+      var wave = protoSvg.querySelector('[data-proto-wave="' + key + '"]');
+      if (rail) rail.setAttribute('d', d);
+      if (wave) wave.setAttribute('d', d);
+    });
+
+    var stemD = 'M ' + px + ' ' + pyBot + ' L ' + px + ' ' + cyTop;
+    var stemRail = protoSvg.querySelector('[data-proto-stem-rail]');
+    var stemWave = protoSvg.querySelector('[data-proto-stem-wave]');
+    if (stemRail) stemRail.setAttribute('d', stemD);
+    if (stemWave) stemWave.setAttribute('d', stemD);
+  }
+
+  function setState(key) {
+    var data = STATES[key];
+    if (!data) return;
+    currentProto = key;
+    tabs.forEach(function (btn) {
+      var active = btn.getAttribute('data-proto-state') === key;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+    waves.forEach(function (wave) {
+      wave.classList.toggle('is-active', wave.getAttribute('data-proto-wave') === key);
+    });
+    if (indicator) {
+      indicator.className = 'rf-cb-proto-indicator is-' + key;
+      indicator.innerHTML = key === 'done' ? CHECK_SVG : '';
+    }
+    if (labelEl) labelEl.textContent = data.label;
+    if (chipEl) {
+      chipEl.className = 'rf-cb-proto-chip is-' + key;
+      chipEl.textContent = data.chip;
+    }
+    if (codeDotEl) codeDotEl.className = 'rf-cb-proto-code-dot is-' + key;
+    if (codeEl) codeEl.textContent = data.code;
+  }
+
+  layoutProtoSvg();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutProtoSvg);
+  if ('ResizeObserver' in window && protoScene) new ResizeObserver(layoutProtoSvg).observe(protoScene);
+
+  tabs.forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      pauseUntil = Date.now() + 5500;
+      setState(btn.getAttribute('data-proto-state'));
+    });
+  });
+
+  if (!reducedMotion) {
+    window.setInterval(function () {
+      if (Date.now() < pauseUntil) return;
+      var idx = (ORDER.indexOf(currentProto) + 1) % ORDER.length;
+      setState(ORDER[idx]);
+    }, 2800);
+  }
+})();
+</script>
+
 
 </body>
 </html>
