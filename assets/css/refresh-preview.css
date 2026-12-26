@@ -3093,8 +3093,13 @@ body.page-refresh {
 @media (max-width: 640px) {
   .rf-carousel-bar {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
     gap: 14px;
+  }
+
+  /* Touch swipe is the control on phones — counter/arrows hidden */
+  .rf-carousel-ctrl {
+    display: none;
   }
 
   .rf-bento-card--principle .rf-bento-body {

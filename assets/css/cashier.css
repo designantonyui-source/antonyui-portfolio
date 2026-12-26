@@ -1965,6 +1965,11 @@
   letter-spacing: 0.06em;
 }
 
+/* Phones swipe the track — counter/arrows row is redundant there */
+@media (max-width: 640px) {
+  .page-cashier .ys-controls { display: none; }
+}
+
 .ys-track-wrap {
   position: relative;
   min-width: 0;
@@ -8204,8 +8209,7 @@ body.page-cashier,
 
   .page-cashier .ys-shell--deposits .ys-controls,
   .page-cashier .ys-shell--withdrawals .ys-controls {
-    width: 100%;
-    justify-content: space-between;
+    display: none;
   }
 }
 
