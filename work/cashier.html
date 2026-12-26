@@ -294,7 +294,7 @@
           </div>
         </div>
         <div class="cd-ctx-body">
-          <span class="cd-overview-badge rf-kicker"><span class="cd-overview-num">01</span>Local rails first</span>
+          <span class="cd-overview-badge rf-kicker">Local rails first</span>
           <h3 class="cd-overview-card-title">Designed for Poland, not localized after</h3>
           <p class="cd-overview-card-body">BLIK (6-digit &amp; 1-Click), Przelewy24, OS-aware Apple/Google Pay, and Express vs. Standard Elixir withdrawals are first-class flows — each handling its own timing, bank handoffs, and retry rules.</p>
           <ul class="cd-overview-tags">
@@ -333,7 +333,7 @@
           </div>
         </div>
         <div class="cd-ctx-body">
-          <span class="cd-overview-badge rf-kicker"><span class="cd-overview-num">02</span>Honest compliance</span>
+          <span class="cd-overview-badge rf-kicker">Honest compliance</span>
           <h3 class="cd-overview-card-title">Strict rules without dead-end friction</h3>
           <p class="cd-overview-card-body">Closed-loop AML routing, PL IBAN KYC verification, bonus wagering trade-offs, and Responsible Play limits are surfaced upfront in plain language — turning regulatory blockers into clear next steps.</p>
           <ul class="cd-overview-tags">
@@ -366,7 +366,7 @@
           </div>
         </div>
         <div class="cd-ctx-body">
-          <span class="cd-overview-badge rf-kicker"><span class="cd-overview-num">03</span>White-label scale</span>
+          <span class="cd-overview-badge rf-kicker">White-label scale</span>
           <h3 class="cd-overview-card-title">One isolated engine across three brands</h3>
           <p class="cd-overview-card-body">Built on semantic design tokens inside a style-isolated widget layer — so NovaBet, ArenaBet, and VoltPlay can embed the cashier in Dark or Light mode without CSS conflicts or forking a single flow.</p>
           <ul class="cd-overview-tags">
@@ -758,7 +758,7 @@
           </div>
         </div>
         <div class="cd-ctx-body">
-          <span class="cd-overview-badge rf-kicker"><span class="cd-overview-num">01</span>Brand primitives</span>
+          <span class="cd-overview-badge rf-kicker">Brand primitives</span>
           <h3 class="cd-overview-card-title">Brand Primitives</h3>
           <p class="cd-overview-card-body">Raw palettes, light and dark surfaces, and corner radii scoped per operator brand.</p>
           <ul class="cd-overview-tags">
@@ -796,7 +796,7 @@
           </div>
         </div>
         <div class="cd-ctx-body">
-          <span class="cd-overview-badge rf-kicker"><span class="cd-overview-num">02</span>Semantic roles</span>
+          <span class="cd-overview-badge rf-kicker">Semantic roles</span>
           <h3 class="cd-overview-card-title">Semantic Roles</h3>
           <p class="cd-overview-card-body">Intent-based tokens handle light and dark polarity and enforce accessible text contrast automatically.</p>
           <ul class="cd-overview-tags">
@@ -829,7 +829,7 @@
           </div>
         </div>
         <div class="cd-ctx-body">
-          <span class="cd-overview-badge rf-kicker"><span class="cd-overview-num">03</span>Component tree</span>
+          <span class="cd-overview-badge rf-kicker">Component tree</span>
           <h3 class="cd-overview-card-title">Component Tree</h3>
           <p class="cd-overview-card-body">Shared React and Tailwind components consume only semantic roles across all three brands without duplicating flow logic.</p>
           <ul class="cd-overview-tags">
@@ -1178,7 +1178,7 @@
         <!-- CARD 01 (WIDE 2-COL SPLIT: COPY LEFT + TWO-LAYER LEDGER SPLIT RIGHT) -->
         <article class="dv-decision-card dv-bento-card dv-bento-card--wide">
           <div class="dv-bento-body">
-            <span class="dv-metric-kicker"><span class="dv-metric-num">01</span>CASHIER VS. PAM</span>
+            <span class="dv-metric-kicker">CASHIER VS. PAM</span>
             <h3 class="dv-decision-title">Keep a payment ledger inside the cashier</h3>
             <p class="dv-decision-desc">The operator PAM remains the source of truth for bets and long-term statements. A payment-scoped log inside the cashier surfaces pending BLIK approvals and cancelable payouts without leaving the game.</p>
             <div class="dv-tradeoff-strip" aria-label="Trade-off comparison">
@@ -1241,7 +1241,7 @@
           </div>
 
           <div class="dv-bento-body">
-            <span class="dv-metric-kicker"><span class="dv-metric-num">02</span>ASYNC SAFETY</span>
+            <span class="dv-metric-kicker">ASYNC SAFETY</span>
             <h3 class="dv-decision-title">Hide Retry during bank lag</h3>
             <p class="dv-decision-desc">An unanswered 3-D Secure or BLIK callback can still settle seconds later. Holding Retry until an explicit issuer decline eliminates accidental duplicate charges and chargeback disputes.</p>
             <div class="dv-tradeoff-strip" aria-label="Trade-off comparison">
@@ -1279,7 +1279,7 @@
           </div>
 
           <div class="dv-bento-body">
-            <span class="dv-metric-kicker"><span class="dv-metric-num">03</span>DEFERRED KYC</span>
+            <span class="dv-metric-kicker">DEFERRED KYC</span>
             <h3 class="dv-decision-title">Verify identity before first payout</h3>
             <p class="dv-decision-desc">Placing PESEL, photo ID, and PL IBAN checks at registration kills Reg2Dep conversion. Deferring verification to the first withdrawal protects deposit flow while keeping Polish MF compliance clear.</p>
             <div class="dv-tradeoff-strip" aria-label="Trade-off comparison">
@@ -1295,7 +1295,7 @@
         <!-- CARD 04 (WIDE 2-COL SPLIT: COPY LEFT + DEPTH-STACKED WITHDRAW FLOW RIGHT) -->
         <article class="dv-decision-card dv-bento-card dv-bento-card--wide">
           <div class="dv-bento-body">
-            <span class="dv-metric-kicker"><span class="dv-metric-num">04</span>BONUS CLARITY</span>
+            <span class="dv-metric-kicker">BONUS CLARITY</span>
             <h3 class="dv-decision-title">Warn on bonus loss before amount entry</h3>
             <p class="dv-decision-desc">Hiding rollover rules until the last modal drives support tickets and churn. Showing remaining wagering and exact bonus forfeiture upfront on the Withdraw hub lets players decide knowingly.</p>
             <div class="dv-tradeoff-strip" aria-label="Trade-off comparison">
@@ -1339,25 +1339,25 @@
       <div class="dv-mono-label">PRODUCTION VALIDATION METRICS</div>
       <div class="dv-metrics-grid">
         <article class="dv-metric-card">
-          <span class="dv-metric-kicker"><span class="dv-metric-num">01</span>ACQUISITION</span>
+          <span class="dv-metric-kicker">ACQUISITION</span>
           <h3 class="dv-metric-title">Reg2Dep Conversion</h3>
           <p class="dv-metric-desc">First-time deposit completion rate on BLIK 6-digit, local rail selection share, and time from cashier open to credited balance.</p>
         </article>
 
         <article class="dv-metric-card">
-          <span class="dv-metric-kicker"><span class="dv-metric-num">02</span>RECOVERY &amp; RISK</span>
+          <span class="dv-metric-kicker">RECOVERY &amp; RISK</span>
           <h3 class="dv-metric-title">Decline Recovery &amp; Disputes</h3>
           <p class="dv-metric-desc">Share of declined users completing a deposit via Choose another method, paired with duplicate-debit chargeback exposure.</p>
         </article>
 
         <article class="dv-metric-card">
-          <span class="dv-metric-kicker"><span class="dv-metric-num">03</span>PAYOUT TRUST</span>
+          <span class="dv-metric-kicker">PAYOUT TRUST</span>
           <h3 class="dv-metric-title">Self-Serve &amp; Support Load</h3>
           <p class="dv-metric-desc">Self-service cancellation rate inside the In review window and support ticket volume per 1,000 pending withdrawals.</p>
         </article>
 
         <article class="dv-metric-card">
-          <span class="dv-metric-kicker"><span class="dv-metric-num">04</span>SCALE</span>
+          <span class="dv-metric-kicker">SCALE</span>
           <h3 class="dv-metric-title">Brand Launch Velocity</h3>
           <p class="dv-metric-desc">Engineering time required to ship a new white-label operator skin across Light and Dark themes without forking payment flows.</p>
         </article>
