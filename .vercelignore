@@ -6,6 +6,3 @@ Thumbs.db
 *.log
 .env
 .env.*
-wrangler.jsonc
-.assetsignore
-_redirects
