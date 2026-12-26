@@ -6,9 +6,6 @@ manrope-preview/**
 .git/**
 .claude/**
 .wrangler/**
-.storybook/**
-storybook-static/**
-stories/**
 scripts/**
 widget-workspace/**
 node_modules/**
@@ -17,8 +14,6 @@ Thumbs.db
 *.log
 .env
 .env.*
-package.json
-package-lock.json
 vercel.json
 wrangler.jsonc
 .vercelignore

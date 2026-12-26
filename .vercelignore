@@ -1,8 +1,5 @@
 docs/
 .git/
-.storybook/
-storybook-static/
-stories/
 scripts/
 widget-workspace/
 node_modules/
@@ -11,8 +8,6 @@ Thumbs.db
 *.log
 .env
 .env.*
-package.json
-package-lock.json
 wrangler.jsonc
 .assetsignore
 _redirects
