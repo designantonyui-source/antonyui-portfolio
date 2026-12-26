@@ -324,6 +324,94 @@
       syncCtrl();
     });
 
+    /* ---------- pointer drag-to-scroll for horizontal tracks ---------- */
+    // Native touch uses browser inertia via CSS `touch-action: pan-x pan-y`.
+    // For mouse/pen & desktop mobile-emulator dragging, map horizontal pointer drag
+    // to scrollLeft without triggering link clicks when the user dragged > 6px.
+    var DRAG_TRACK_SELECTOR = [
+      '[data-carousel-track]',
+      '[data-ys-track]',
+      '.cd-overview-pillars',
+      '.cd-decisions-grid',
+      '.ds-white-pillars',
+      '.ds-brands-grid--cards',
+      '.ds-tier-grid',
+      '.ds-links-grid',
+      '.outcomes--grid',
+      '.takeaways-grid',
+      '.y-bento-grid--brands',
+      '.problem-grid',
+      '.cd-tensions'
+    ].join(', ');
+
+    each(DRAG_TRACK_SELECTOR, document, function (track) {
+      if (track.dataset.dragWired === '1') return;
+      track.dataset.dragWired = '1';
+
+      var active = false;
+      var dragging = false;
+      var suppressClick = false;
+      var pointerId = null;
+      var startX = 0;
+      var startY = 0;
+      var startLeft = 0;
+
+      track.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'touch') return;
+        if (e.button !== 0) return;
+        if (track.scrollWidth <= track.clientWidth + 2) return;
+        if (e.target && e.target.closest && e.target.closest('button, input, select, textarea, [data-proto-state]')) return;
+
+        active = true;
+        dragging = false;
+        pointerId = e.pointerId;
+        startX = e.clientX;
+        startY = e.clientY;
+        startLeft = track.scrollLeft;
+      });
+
+      window.addEventListener('pointermove', function (e) {
+        if (!active || e.pointerId !== pointerId) return;
+        var dx = e.clientX - startX;
+        var dy = e.clientY - startY;
+        if (!dragging) {
+          if (Math.abs(dx) < 6) return;
+          if (Math.abs(dy) > Math.abs(dx)) {
+            active = false;
+            pointerId = null;
+            return;
+          }
+          dragging = true;
+          track.classList.add('is-dragging');
+          track.style.scrollSnapType = 'none';
+          track.style.scrollBehavior = 'auto';
+        }
+        track.scrollLeft = startLeft - dx;
+      });
+
+      function endDrag(e) {
+        if (!active || (e && pointerId !== null && e.pointerId !== undefined && e.pointerId !== pointerId)) return;
+        active = false;
+        pointerId = null;
+        if (!dragging) return;
+        dragging = false;
+        suppressClick = true;
+        window.setTimeout(function () { suppressClick = false; }, 120);
+        track.classList.remove('is-dragging');
+        track.style.scrollSnapType = '';
+        track.style.scrollBehavior = '';
+      }
+
+      window.addEventListener('pointerup', endDrag);
+      window.addEventListener('pointercancel', endDrag);
+
+      track.addEventListener('click', function (e) {
+        if (!suppressClick) return;
+        e.preventDefault();
+        e.stopPropagation();
+      }, true);
+    });
+
     each('[data-bento-stage]', document, function (stage) {
       var card = stage.closest('.rf-bento-card') || stage;
       var raf = 0;

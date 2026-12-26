@@ -3115,6 +3115,19 @@ body.page-refresh {
   }
 }
 
+.rf-bento-grid.is-dragging,
+.rf-principles-carousel.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rf-bento-grid,
+  .rf-principles-carousel {
+    cursor: grab;
+  }
+}
+
 /* Signature Atmospheric Sky Closing CTA Card (Unified Hero-Bookend across Home, Work, About, Blog) */
 .rf-cta-band--sky {
   position: relative;
@@ -4342,6 +4355,7 @@ body.page-refresh {
   box-shadow: none;
   overflow: hidden;
   min-width: 0;
+  touch-action: pan-x pan-y;
   transition: border-color 0.22s ease;
 }
 

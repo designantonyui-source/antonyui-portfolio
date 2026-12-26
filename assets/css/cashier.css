@@ -1981,6 +1981,19 @@
   scrollbar-width: none;
   padding: 2px max(40px, (100vw - 1160px) / 2) 6px 2px;
 }
+.page-cashier [data-drag-wired="1"].is-dragging,
+.page-cashier .ys-track.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+.page-cashier .ys-track.is-dragging .ys-card--figma {
+  user-select: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .page-cashier .ys-track {
+    cursor: grab;
+  }
+}
 .ys-track::-webkit-scrollbar {
   display: none;
 }
@@ -2018,6 +2031,7 @@
   flex: 0 0 328px;
   height: 492px;
   scroll-snap-align: start;
+  touch-action: pan-x pan-y;
   background: #e3f1fb;
   color: #14161a;
   border-radius: 0;
@@ -5145,10 +5159,10 @@ body.page-cashier,
   background: transparent;
   box-shadow: none;
   border: 0;
+  touch-action: pan-x pan-y;
   transition:
     transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
     opacity 0.28s ease;
-  will-change: transform;
 }
 
 .page-cashier .ys-card.ys-card--figma img {
@@ -9472,6 +9486,8 @@ body.page-cashier,
     scroll-snap-type: x mandatory;
     scroll-padding-left: 20px;
     -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+    overscroll-behavior-x: contain;
     scrollbar-width: none;
     padding: 2px 20px 8px;
     margin: 0 -20px;
@@ -11595,6 +11611,8 @@ body.page-cashier {
     scroll-snap-type: x mandatory;
     scroll-padding-left: 20px;
     -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+    overscroll-behavior-x: contain;
     scrollbar-width: none;
     padding: 2px 20px 8px;
     margin: 0 -20px;
@@ -11614,6 +11632,13 @@ body.page-cashier {
     flex: 0 0 84%;
     max-width: 340px;
     scroll-snap-align: start;
+    touch-action: pan-x pan-y;
+  }
+
+  .page-cashier .ds-slice-frame,
+  .page-cashier .cd-overview-card,
+  .page-cashier .cd-decision-card {
+    touch-action: pan-x pan-y;
   }
 
   .page-cashier .ds-story-card {
