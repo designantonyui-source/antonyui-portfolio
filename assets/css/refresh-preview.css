@@ -3286,12 +3286,12 @@ body.page-refresh {
 }
 
 .rf-blog-featured-body {
-  grid-column: span 6 / span 6;
-  padding: 38px 40px;
+  grid-column: span 7 / span 7;
+  padding: 32px 36px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 28px;
+  gap: 20px;
 }
 
 .rf-blog-featured-meta {
@@ -3353,12 +3353,12 @@ body.page-refresh {
 }
 
 .rf-blog-featured-visual {
-  grid-column: span 6 / span 6;
+  grid-column: span 5 / span 5;
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 30px 26px;
+  padding: 24px 22px;
   background-color: #EEF4FF;
   background-image:
     radial-gradient(100% 85% at 70% 45%, rgba(0, 110, 255, 0.11) 0%, rgba(96, 165, 250, 0.03) 52%, transparent 80%);
@@ -4168,19 +4168,62 @@ body.page-refresh {
 
 @media (max-width: 640px) {
   .rf-blog-featured-body {
-    padding: 26px 22px;
+    padding: 20px 18px 22px;
+    gap: 16px;
+  }
+  .rf-blog-featured-title {
+    margin-top: 12px;
+    font-size: 20.5px;
+  }
+  .rf-blog-featured-desc {
+    margin-top: 8px;
+    font-size: 14.5px;
+    line-height: 1.5;
   }
   .rf-blog-featured-visual {
-    padding: 24px 16px;
+    padding: 18px 14px;
   }
   .rf-blog-scene {
-    grid-template-columns: 1fr;
-    gap: 12px;
+    grid-template-columns: auto 18px minmax(0, 1fr);
+    gap: 6px;
+    max-width: 100%;
+  }
+  .rf-blog-noise-grid {
+    grid-template-columns: repeat(3, 25px);
+    gap: 4px;
+    padding: 2px;
+  }
+  .rf-blog-noise-tile {
+    width: 25px;
+    height: 25px;
+    border-radius: 7px;
+  }
+  .rf-blog-noise-tile svg {
+    width: 12px;
+    height: 12px;
   }
   .rf-blog-funnel-rail {
-    transform: rotate(90deg);
-    margin: 0 auto;
-    height: 24px;
+    width: 18px;
+    height: 28px;
+  }
+  .rf-blog-checkout-card {
+    padding: 10px;
+    border-radius: 14px;
+    gap: 5px;
+  }
+  .rf-blog-co-head {
+    padding: 0 2px 2px;
+  }
+  .rf-blog-co-row {
+    padding: 6px 8px;
+    border-radius: 8px;
+  }
+  .rf-blog-co-name {
+    font-size: 11.5px;
+  }
+  .rf-blog-diag-tag {
+    font-size: 9.5px;
+    padding: 2px 8px;
   }
   .rf-art-stage {
     padding: 24px 18px;
@@ -4283,13 +4326,15 @@ body.page-refresh {
   }
 
   .rf-blog-featured-body {
-    padding: 30px 28px;
+    padding: 26px 24px;
   }
 
   .rf-blog-featured-visual {
+    order: -1;
     border-left: 0;
-    border-top: 1px solid var(--border);
-    padding: 34px 24px 38px;
+    border-top: 0;
+    border-bottom: 1px solid var(--border);
+    padding: 24px 20px;
   }
 }
 
@@ -4300,12 +4345,12 @@ body.page-refresh {
   }
 
   .rf-blog-featured-body {
-    padding: 26px 22px;
-    gap: 22px;
+    padding: 20px 18px 22px;
+    gap: 16px;
   }
 
   .rf-blog-featured-visual {
-    padding: 30px 18px 34px;
+    padding: 18px 14px;
   }
 
   .rf-upcoming-card {
