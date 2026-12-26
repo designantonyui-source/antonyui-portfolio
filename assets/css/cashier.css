@@ -9698,7 +9698,8 @@ body.page-cashier,
   border-radius: var(--r-card, 22px);
   padding: 32px 48px 0;
   overflow: hidden;
-  transition: background-color 0.3s ease;
+  border: 1px solid var(--border);
+  transition: background-color 0.3s ease, border-color 0.25s ease;
 }
 
 .page-cashier .yb-dock-wrap {
@@ -9710,7 +9711,8 @@ body.page-cashier,
 .page-cashier .yb-mob-card[data-tone],
 .page-cashier .yb-visual[data-tone] {
   --yb-accent: var(--orange);
-  background: #EEF4FF;
+  background-color: var(--surface);
+  background-image: radial-gradient(58% 82% at 74% 58%, rgba(0, 110, 255, 0.065) 0%, rgba(96, 165, 250, 0.018) 50%, transparent 78%);
 }
 
 [data-theme="dark"] .page-cashier .yb-stage,
@@ -9718,7 +9720,8 @@ body.page-cashier,
 [data-theme="dark"] .page-cashier .yb-mob-card[data-tone],
 [data-theme="dark"] .page-cashier .yb-visual[data-tone] {
   --yb-accent: var(--orange);
-  background: #141B29;
+  background-color: var(--surface);
+  background-image: radial-gradient(58% 82% at 74% 58%, rgba(59, 130, 246, 0.13) 0%, rgba(96, 165, 250, 0.035) 50%, transparent 78%);
 }
 
 .page-cashier .yb-split {
@@ -10087,7 +10090,7 @@ body.page-cashier,
   color: var(--muted);
 }
 
-/* Right Showcase Box (borderless unified calm ice-blue across all 4 states) */
+/* Right Showcase Box (unified clean surface + soft radial spotlight matching tabs) */
 .page-cashier .cu-stage {
   position: relative;
   border-radius: var(--r-card, 22px);
@@ -10097,19 +10100,22 @@ body.page-cashier,
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  border: 0;
-  background: #EEF4FF;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  background-image: radial-gradient(75% 75% at 50% 50%, rgba(0, 110, 255, 0.065) 0%, rgba(96, 165, 250, 0.018) 50%, transparent 78%);
 }
 
 .page-cashier .cu-stage[data-tone],
 .page-cashier .yb-wrap--full .yb-mob-card[data-tone] {
-  background: #EEF4FF;
+  background-color: var(--surface);
+  background-image: radial-gradient(75% 75% at 50% 50%, rgba(0, 110, 255, 0.065) 0%, rgba(96, 165, 250, 0.018) 50%, transparent 78%);
 }
 
 [data-theme="dark"] .page-cashier .cu-stage,
 [data-theme="dark"] .page-cashier .cu-stage[data-tone],
 [data-theme="dark"] .page-cashier .yb-wrap--full .yb-mob-card[data-tone] {
-  background: #141B29;
+  background-color: var(--surface);
+  background-image: radial-gradient(75% 75% at 50% 50%, rgba(59, 130, 246, 0.13) 0%, rgba(96, 165, 250, 0.035) 50%, transparent 78%);
 }
 
 .page-cashier .yb-wrap--full .yb-phone {
