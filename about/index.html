@@ -64,7 +64,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/refresh-preview.css?v=81">
+<link rel="stylesheet" href="../assets/css/refresh-preview.css?v=82">
 <script src="../assets/js/app.js?v=6.0"></script>
 <script src="../assets/js/rail-backdrop.js?v=2" defer></script>
 </head>
@@ -734,6 +734,15 @@
 (function () {
   var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var CHECK_SVG = '<svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5L6.5 11.5L12.5 5"/></svg>';
+  var expertiseEl = document.getElementById('expertise');
+  var expertiseVisible = true;
+
+  if ('IntersectionObserver' in window && expertiseEl) {
+    expertiseVisible = false;
+    new IntersectionObserver(function (entries) {
+      expertiseVisible = !!(entries[0] && entries[0].isIntersecting);
+    }, { rootMargin: '120px 0px' }).observe(expertiseEl);
+  }
 
   /* Card 01: Continuous silky physical 5-item vertical wheel */
   var wheelCard = document.querySelector('[data-wheel-card]');
@@ -744,25 +753,29 @@
     function stepWheel(nextCenter) {
       var prevCenter = wheelCenter;
       wheelCenter = nextCenter;
+      var wrapped = [];
       wheelItems.forEach(function (el, idx) {
         var oldOff = ((idx - prevCenter + 7) % 5) - 2;
         var newOff = ((idx - wheelCenter + 7) % 5) - 2;
         var wrapping = Math.abs(newOff - oldOff) > 1;
-        if (wrapping) el.classList.add('is-wrapping');
+        if (wrapping) {
+          el.classList.add('is-wrapping');
+          wrapped.push(el);
+        }
         el.setAttribute('data-offset', String(newOff));
         el.classList.toggle('is-center', newOff === 0);
-        if (wrapping) {
-          window.requestAnimationFrame(function () {
-            window.requestAnimationFrame(function () {
-              el.classList.remove('is-wrapping');
-            });
-          });
-        }
       });
+      if (wrapped.length) {
+        void wheelCard.offsetWidth;
+        window.requestAnimationFrame(function () {
+          wrapped.forEach(function (el) { el.classList.remove('is-wrapping'); });
+        });
+      }
     }
 
     if (!reducedMotion && wheelItems.length === 5) {
       window.setInterval(function () {
+        if (!expertiseVisible || document.hidden) return;
         stepWheel((wheelCenter + 1) % 5);
       }, 2400);
     }
@@ -809,21 +822,24 @@
     function stepRoutes(nextCenter) {
       var prevCenter = routeCenter;
       routeCenter = nextCenter;
+      var wrapped = [];
       routeItems.forEach(function (el, idx) {
         var oldPos = (idx - prevCenter + 4) % 3;
         var newPos = (idx - routeCenter + 4) % 3;
         var wrapping = Math.abs(newPos - oldPos) > 1;
-        if (wrapping) el.classList.add('is-wrapping');
+        if (wrapping) {
+          el.classList.add('is-wrapping');
+          wrapped.push(el);
+        }
         el.setAttribute('data-pos', String(newPos));
         el.classList.toggle('is-center', newPos === 1);
-        if (wrapping) {
-          window.requestAnimationFrame(function () {
-            window.requestAnimationFrame(function () {
-              el.classList.remove('is-wrapping');
-            });
-          });
-        }
       });
+      if (wrapped.length) {
+        void routeCard.offsetWidth;
+        window.requestAnimationFrame(function () {
+          wrapped.forEach(function (el) { el.classList.remove('is-wrapping'); });
+        });
+      }
       if (routeStatusText) {
         routeStatusText.textContent = ROUTE_STATUSES[routeCenter];
       }
@@ -835,6 +851,7 @@
 
     if (!reducedMotion && routeItems.length === 3) {
       window.setInterval(function () {
+        if (!expertiseVisible || document.hidden) return;
         stepRoutes((routeCenter + 1) % 3);
       }, 2600);
     }
@@ -940,7 +957,7 @@
 
   if (!reducedMotion) {
     window.setInterval(function () {
-      if (Date.now() < pauseUntil) return;
+      if (!expertiseVisible || document.hidden || Date.now() < pauseUntil) return;
       var idx = (ORDER.indexOf(currentProto) + 1) % ORDER.length;
       setState(ORDER[idx]);
     }, 2800);
