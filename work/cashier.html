@@ -62,10 +62,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@500;600;700&family=Geist+Mono:wght@400;500;600;700&family=Geist:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/refresh-preview.css?v=80">
+  <link rel="stylesheet" href="../assets/css/refresh-preview.css?v=81">
   <link rel="stylesheet" href="../assets/cashier-slides/cashier-slides-host.css?v=20261223s1">
-  <link rel="stylesheet" href="../assets/css/cashier.css?v=20261226v130">
-  <script src="../assets/js/app.js?v=5.9"></script>
+  <link rel="stylesheet" href="../assets/css/cashier.css?v=20261226v131">
+  <script src="../assets/js/app.js?v=6.0"></script>
 </head>
 <body class="page-refresh page-cashier">
 
@@ -1579,31 +1579,123 @@
     var cards = slider.querySelectorAll('.ys-card');
     if (!track || !cards.length) return;
 
-    var stepW = function () {
-      var gap = parseFloat(window.getComputedStyle(track).columnGap || window.getComputedStyle(track).gap) || 16;
-      return cards[0].getBoundingClientRect().width + gap;
-    };
+    var animRaf = 0;
+    var snapRestoreTimer = 0;
+    var targetIdx = null;
+    var reduceMotionQuery = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function cardOffset(idx) {
+      var clamped = Math.max(0, Math.min(cards.length - 1, idx));
+      var maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      var delta = cards[clamped].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
+      return Math.max(0, Math.min(maxScroll, Math.round(delta)));
+    }
+
+    function closestIdx() {
+      var left = track.scrollLeft;
+      var best = 0;
+      var bestDist = Infinity;
+      for (var i = 0; i < cards.length; i++) {
+        var d = Math.abs(cardOffset(i) - left);
+        if (d < bestDist) {
+          bestDist = d;
+          best = i;
+        }
+      }
+      return best;
+    }
+
+    function restoreSnap() {
+      track.style.scrollSnapType = '';
+      track.style.scrollBehavior = '';
+    }
+
+    function cancelAnim() {
+      if (animRaf) {
+        window.cancelAnimationFrame(animRaf);
+        animRaf = 0;
+      }
+      if (snapRestoreTimer) {
+        window.clearTimeout(snapRestoreTimer);
+        snapRestoreTimer = 0;
+      }
+      targetIdx = null;
+      restoreSnap();
+    }
 
     function syncControls() {
-      var step = stepW();
       var maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
       var total = cards.length;
-      var atEnd = track.scrollLeft >= maxScroll - 8;
-      var idx = atEnd ? total : Math.max(1, Math.min(total, Math.round(track.scrollLeft / step) + 1));
+      var idx = targetIdx !== null ? targetIdx : closestIdx();
+      var atEnd = idx >= total - 1 || track.scrollLeft >= maxScroll - 8;
+      var atStart = idx <= 0 && track.scrollLeft <= 8;
       var pad = function (n) { return (n < 10 ? '0' : '') + n; };
-      if (counter) counter.textContent = pad(idx) + ' / ' + pad(total);
-      if (prev) prev.disabled = track.scrollLeft <= 8;
+      if (counter) counter.textContent = pad((atEnd ? total : idx + 1)) + ' / ' + pad(total);
+      if (prev) prev.disabled = atStart;
       if (next) next.disabled = atEnd;
       if (edgeNext) edgeNext.classList.toggle('is-hidden', atEnd);
     }
 
     function slideBy(dir) {
-      track.scrollBy({ left: dir * stepW(), behavior: 'smooth' });
+      var base = targetIdx !== null ? targetIdx : closestIdx();
+      var nextTarget = Math.max(0, Math.min(cards.length - 1, base + dir));
+      var to = cardOffset(nextTarget);
+      if (animRaf) window.cancelAnimationFrame(animRaf);
+      if (snapRestoreTimer) window.clearTimeout(snapRestoreTimer);
+      targetIdx = nextTarget;
+      syncControls();
+
+      if (reduceMotionQuery && reduceMotionQuery.matches) {
+        track.style.scrollSnapType = 'none';
+        track.style.scrollBehavior = 'auto';
+        track.scrollLeft = to;
+        targetIdx = null;
+        restoreSnap();
+        syncControls();
+        return;
+      }
+
+      var from = track.scrollLeft;
+      var dist = to - from;
+      if (Math.abs(dist) < 1) {
+        targetIdx = null;
+        restoreSnap();
+        syncControls();
+        return;
+      }
+
+      track.style.scrollSnapType = 'none';
+      track.style.scrollBehavior = 'auto';
+      var start = performance.now();
+      var duration = 340;
+
+      function tick(now) {
+        var t = Math.min(1, (now - start) / duration);
+        var eased = 1 - Math.pow(1 - t, 3);
+        track.scrollLeft = from + dist * eased;
+        if (t < 1) {
+          animRaf = window.requestAnimationFrame(tick);
+        } else {
+          animRaf = 0;
+          track.scrollLeft = to;
+          snapRestoreTimer = window.setTimeout(function () {
+            snapRestoreTimer = 0;
+            targetIdx = null;
+            restoreSnap();
+            syncControls();
+          }, 40);
+        }
+      }
+      animRaf = window.requestAnimationFrame(tick);
     }
 
     if (prev) prev.addEventListener('click', function () { slideBy(-1); });
     if (next) next.addEventListener('click', function () { slideBy(1); });
     if (edgeNext) edgeNext.addEventListener('click', function () { slideBy(1); });
+    track.addEventListener('touchstart', cancelAnim, { passive: true });
+    track.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse') cancelAnim();
+    }, { passive: true });
     track.addEventListener('scroll', syncControls, { passive: true });
     window.addEventListener('resize', syncControls);
     syncControls();

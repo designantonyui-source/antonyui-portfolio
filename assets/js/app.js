@@ -184,17 +184,21 @@
       var total = slides.length;
       if (!total) return;
 
+      var animRaf = 0;
+      var snapRestoreTimer = 0;
+      var targetIdx = null;
+      var reduceMotionQuery = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+
       function pad2(n) {
         return n < 10 ? '0' + n : String(n);
       }
 
-      function baseOffset() {
-        return slides[0] ? slides[0].offsetLeft : 0;
-      }
-
-      function targetFor(idx) {
+      function slideOffset(idx) {
         var clamped = Math.max(0, Math.min(total - 1, idx));
-        return Math.max(0, slides[clamped].offsetLeft - baseOffset());
+        var maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+        if (!slides[0]) return 0;
+        var delta = slides[clamped].getBoundingClientRect().left - slides[0].getBoundingClientRect().left;
+        return Math.max(0, Math.min(maxScroll, Math.round(delta)));
       }
 
       function closestIndex() {
@@ -202,7 +206,7 @@
         var best = 0;
         var bestDist = Infinity;
         for (var i = 0; i < total; i++) {
-          var d = Math.abs(targetFor(i) - left);
+          var d = Math.abs(slideOffset(i) - left);
           if (d < bestDist) {
             bestDist = d;
             best = i;
@@ -211,27 +215,102 @@
         return best;
       }
 
-      function syncCtrl() {
-        var idx = closestIndex();
-        if (count) count.textContent = pad2(idx + 1) + ' / ' + pad2(total);
-        if (prev) prev.disabled = track.scrollLeft <= 4;
-        if (next) next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+      function restoreSnap() {
+        track.style.scrollSnapType = '';
+        track.style.scrollBehavior = '';
       }
 
+      function cancelAnim() {
+        if (animRaf) {
+          window.cancelAnimationFrame(animRaf);
+          animRaf = 0;
+        }
+        if (snapRestoreTimer) {
+          window.clearTimeout(snapRestoreTimer);
+          snapRestoreTimer = 0;
+        }
+        targetIdx = null;
+        restoreSnap();
+      }
+
+      function syncCtrl() {
+        var idx = targetIdx !== null ? targetIdx : closestIndex();
+        if (count) count.textContent = pad2(idx + 1) + ' / ' + pad2(total);
+        if (prev) prev.disabled = idx <= 0 && track.scrollLeft <= 4;
+        if (next) next.disabled = idx >= total - 1 || track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+      }
+
+      // Suspend scroll-snap during programmatic scrolling so iOS Safari / WebKit
+      // doesn't fight the smooth animation and snap back to the previous card.
       function goTo(idx) {
-        track.scrollTo({ left: targetFor(idx), behavior: 'smooth' });
+        var clamped = Math.max(0, Math.min(total - 1, idx));
+        var to = slideOffset(clamped);
+        if (animRaf) window.cancelAnimationFrame(animRaf);
+        if (snapRestoreTimer) window.clearTimeout(snapRestoreTimer);
+        targetIdx = clamped;
+        syncCtrl();
+
+        if (reduceMotionQuery && reduceMotionQuery.matches) {
+          track.style.scrollSnapType = 'none';
+          track.style.scrollBehavior = 'auto';
+          track.scrollLeft = to;
+          targetIdx = null;
+          restoreSnap();
+          syncCtrl();
+          return;
+        }
+
+        var from = track.scrollLeft;
+        var dist = to - from;
+        if (Math.abs(dist) < 1) {
+          targetIdx = null;
+          restoreSnap();
+          syncCtrl();
+          return;
+        }
+
+        track.style.scrollSnapType = 'none';
+        track.style.scrollBehavior = 'auto';
+        var start = performance.now();
+        var duration = 340;
+
+        function tick(now) {
+          var t = Math.min(1, (now - start) / duration);
+          var eased = 1 - Math.pow(1 - t, 3);
+          track.scrollLeft = from + dist * eased;
+          if (t < 1) {
+            animRaf = window.requestAnimationFrame(tick);
+          } else {
+            animRaf = 0;
+            track.scrollLeft = to;
+            snapRestoreTimer = window.setTimeout(function () {
+              snapRestoreTimer = 0;
+              targetIdx = null;
+              restoreSnap();
+              syncCtrl();
+            }, 40);
+          }
+        }
+        animRaf = window.requestAnimationFrame(tick);
       }
 
       if (prev) {
         prev.addEventListener('click', function () {
-          goTo(closestIndex() - 1);
+          var base = targetIdx !== null ? targetIdx : closestIndex();
+          goTo(base - 1);
         });
       }
       if (next) {
         next.addEventListener('click', function () {
-          goTo(closestIndex() + 1);
+          var base = targetIdx !== null ? targetIdx : closestIndex();
+          goTo(base + 1);
         });
       }
+
+      track.addEventListener('touchstart', cancelAnim, { passive: true });
+      track.addEventListener('pointerdown', function (e) {
+        if (e.pointerType !== 'mouse') cancelAnim();
+      }, { passive: true });
 
       var scrollRaf = 0;
       track.addEventListener('scroll', function () {

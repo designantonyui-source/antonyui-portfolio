@@ -2735,6 +2735,7 @@ body.page-refresh {
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  touch-action: manipulation;
   transition: background 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
 }
 
@@ -2766,7 +2767,9 @@ body.page-refresh {
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scroll-padding-left: max(36px, calc((100vw - 1200px) / 2 + 36px));
-  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+  overscroll-behavior-x: contain;
   scrollbar-width: none;
   -ms-overflow-style: none;
   padding-bottom: 2px;
@@ -4318,7 +4321,9 @@ body.page-refresh {
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scroll-padding-left: max(36px, calc((100vw - 1200px) / 2 + 36px));
-  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+  overscroll-behavior-x: contain;
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
@@ -5303,6 +5308,11 @@ body.page-refresh {
 }
 
 @media (max-width: 768px) {
+  .rf-carousel-btn {
+    width: 40px;
+    height: 40px;
+  }
+
   .rf-bento-grid {
     padding: 0 20px 2px;
     scroll-padding-left: 20px;

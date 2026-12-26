@@ -1946,6 +1946,7 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  touch-action: manipulation;
   transition: background 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
 }
 .ys-arrow:hover:not(:disabled) {
@@ -1974,7 +1975,9 @@
   gap: 16px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+  overscroll-behavior-x: contain;
   scrollbar-width: none;
   padding: 2px max(40px, (100vw - 1160px) / 2) 6px 2px;
 }
@@ -6008,6 +6011,10 @@ body.page-cashier,
 }
 
 @media (max-width: 640px) {
+  .page-cashier .site,
+  .page-cashier .site-wide {
+    padding: 0 18px;
+  }
   .page-cashier .ys-track-wrap {
     margin-left: -18px;
     margin-right: -18px;
@@ -6078,6 +6085,8 @@ body.page-cashier,
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+    overscroll-behavior-x: contain;
     scrollbar-width: none;
     gap: 12px;
     margin-left: -20px;
@@ -8079,6 +8088,8 @@ body.page-cashier,
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+    overscroll-behavior-x: contain;
     scrollbar-width: none;
     gap: 12px;
     margin: 0 -18px;
