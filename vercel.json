@@ -1,4 +1,7 @@
 {
+  "framework": null,
+  "buildCommand": "",
+  "outputDirectory": ".",
   "cleanUrls": true,
   "redirects": [
     { "source": "/work/crm-dashboard", "destination": "/work/", "permanent": true },
