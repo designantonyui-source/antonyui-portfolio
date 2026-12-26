@@ -2,12 +2,9 @@
 # The assets directory is the repo root, so without this every dot-dir,
 # internal doc and config file would go out with the site.
 docs/**
-manrope-preview/**
 .git/**
 .claude/**
 .wrangler/**
-scripts/**
-widget-workspace/**
 node_modules/**
 .DS_Store
 Thumbs.db

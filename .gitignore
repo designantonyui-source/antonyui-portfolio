@@ -2,10 +2,7 @@
 Thumbs.db
 *.log
 node_modules/
-storybook-static/
 .env
 .claude/
 .wrangler/
 worker-configuration.d.ts
-
-widget-workspace/
