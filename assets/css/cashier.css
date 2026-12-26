@@ -10202,11 +10202,75 @@ body.page-cashier,
   display: none;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
   .page-cashier .yb-visual {
     background: transparent !important;
   }
+}
 
+@media (min-width: 768px) and (max-width: 1023px) {
+  .page-cashier .yb-tabs {
+    gap: 8px;
+  }
+
+  .page-cashier .yb-tab {
+    padding: 12px 12px;
+  }
+
+  .page-cashier .yb-tab-name {
+    font-size: 13.5px;
+  }
+
+  .page-cashier .yb-tab-hint {
+    font-size: 11.5px;
+  }
+
+  .page-cashier .yb-stage {
+    padding: 24px 28px 0;
+  }
+
+  .page-cashier .yb-split {
+    gap: 24px;
+  }
+
+  .page-cashier .yb-copy {
+    padding: 20px 0 28px;
+  }
+
+  .page-cashier .yb-title {
+    font-size: 22px;
+  }
+
+  .page-cashier .yb-desc {
+    font-size: 14px;
+  }
+
+  .page-cashier .yb-phone {
+    width: 296px;
+    height: 390px;
+  }
+
+  .page-cashier .cu-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 28px;
+    align-items: center;
+  }
+
+  .page-cashier .cu-left {
+    padding-top: 0;
+  }
+
+  .page-cashier .cu-stage {
+    padding: 28px 20px;
+  }
+
+  .page-cashier .yb-wrap--full .yb-phone {
+    width: 236px;
+    height: 452px;
+  }
+}
+
+@media (min-width: 1024px) {
   .page-cashier .yb-title {
     min-height: 62.4px;
   }
@@ -10229,7 +10293,7 @@ body.page-cashier,
   }
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 767px) {
   .page-cashier .yb-wrap {
     margin-top: 40px;
     padding-bottom: 80px;
@@ -10249,6 +10313,7 @@ body.page-cashier,
     border-radius: 0;
     padding: 0;
     overflow: visible;
+    border: 0;
     background: transparent !important;
   }
 
@@ -10277,10 +10342,11 @@ body.page-cashier,
     align-self: stretch;
     align-items: flex-end;
     border-radius: var(--r-card, 22px);
+    border: 1px solid var(--border);
     padding: 24px 16px 0;
-    max-height: 404px;
+    max-height: none;
     overflow: hidden;
-    transition: background-color 0.3s ease;
+    transition: background-color 0.3s ease, border-color 0.25s ease;
   }
 
   .page-cashier .yb-checklist-stack {
