@@ -815,6 +815,31 @@
   .pw-bp-grid {
     grid-template-columns: 1fr;
   }
+  /* Process timeline as a vertical path: spine + node/text rows.
+     Nodes keep the exact desktop style (.pw-step-node base) — no new fills. */
+  .pw-process-timeline { gap: 22px; }
+  .pw-step-item {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    column-gap: 16px;
+    align-items: start;
+  }
+  .pw-step-item:not(:last-child)::after {
+    display: block;
+    top: 32px;
+    bottom: -22px;
+    left: 13px;
+    right: auto;
+    width: 1px;
+    height: auto;
+    background: var(--border);
+  }
+  .pw-step-node {
+    grid-row: span 2;
+    margin-bottom: 0;
+  }
+  .pw-step-title { grid-column: 2; }
+  .pw-step-desc { grid-column: 2; max-width: 42ch; }
   .pw-credits-grid .rf-meta-cell {
     border-right: none !important;
     border-bottom: 1px solid var(--border) !important;
