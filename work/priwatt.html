@@ -91,7 +91,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/refresh-preview.css?v=84">
-<link rel="stylesheet" href="../assets/css/priwatt-refresh.css?v=12">
+<link rel="stylesheet" href="../assets/css/priwatt-refresh.css?v=21">
 <script src="../assets/js/app.js?v=6.2"></script>
 <script src="../assets/js/rail-backdrop.js?v=2" defer></script>
 </head>
@@ -225,7 +225,7 @@
     </section>
 
     <!-- 01&ensp;THE PROBLEM & MY ROLE -->
-    <section class="rf-section">
+    <section class="rf-section" data-rf-carousel>
       <div class="rf-section-head">
         <div>
           <div class="rf-kicker">Context &amp; Problem</div>
@@ -239,7 +239,15 @@
         <p class="pw-role-text"><strong>Design Systems Lead.</strong> I owned the W3C-aligned token architecture (Token Studio), the Figma component library, usage documentation, JSON handoff contracts, and developer onboarding. Brand direction was led by Florian Löffler (&amp;why) and UX research by Simon Obitz.</p>
       </div>
 
-      <div class="rf-exp-grid">
+      <div class="rf-carousel-bar pw-slider-bar">
+        <span class="rf-carousel-count" data-carousel-count>01 / 04</span>
+        <div class="rf-carousel-btns">
+          <button class="rf-carousel-btn" type="button" data-carousel-prev aria-label="Previous problem area"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <button class="rf-carousel-btn" type="button" data-carousel-next aria-label="Next problem area"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+        </div>
+      </div>
+
+      <div class="rf-exp-grid pw-slider-track" data-carousel-track>
         <article class="rf-exp-card">
           <span class="rf-pill-tag">Translation Gap</span>
           <h3 class="rf-exp-title">Brand book ≠ design system</h3>
@@ -270,77 +278,81 @@
           <div class="rf-kicker">Architecture</div>
           <h2 class="rf-section-title">From brand audit to a 3-tier token contract</h2>
         </div>
-        <p class="rf-section-lead">Values flow strictly in one direction: raw primitives → semantic UI roles → scoped component tokens. Zero hardcoded hex values in components.</p>
+        <p class="rf-section-lead">Values flow strictly in one direction: raw primitives into semantic UI roles, then into scoped component tokens. Zero hardcoded hex values in components.</p>
       </div>
 
       <!-- 5-STEP PROCESS TIMELINE -->
-      <div class="pw-process-timeline">
-        <div class="pw-step-item">
-          <span class="pw-step-node">01</span>
+      <ol class="pw-process-timeline">
+        <li class="pw-step-item">
+          <span class="pw-step-node" aria-hidden="true">01</span>
           <div class="pw-step-title">Brand audit</div>
           <p class="pw-step-desc">Mapped swatches, type &amp; WCAG contrast gaps.</p>
-        </div>
-        <div class="pw-step-item">
-          <span class="pw-step-node">02</span>
+        </li>
+        <li class="pw-step-item">
+          <span class="pw-step-node" aria-hidden="true">02</span>
           <div class="pw-step-title">Token schema</div>
           <p class="pw-step-desc">3-tier W3C DTCG dot-notation naming rules.</p>
-        </div>
-        <div class="pw-step-item">
-          <span class="pw-step-node">03</span>
+        </li>
+        <li class="pw-step-item">
+          <span class="pw-step-node" aria-hidden="true">03</span>
           <div class="pw-step-title">Token Studio</div>
           <p class="pw-step-desc">Color, type &amp; spacing synced to JSON.</p>
-        </div>
-        <div class="pw-step-item">
-          <span class="pw-step-node">04</span>
+        </li>
+        <li class="pw-step-item">
+          <span class="pw-step-node" aria-hidden="true">04</span>
           <div class="pw-step-title">Component library</div>
           <p class="pw-step-desc">Figma components wired only to semantic tokens.</p>
-        </div>
-        <div class="pw-step-item">
-          <span class="pw-step-node">05</span>
+        </li>
+        <li class="pw-step-item pw-step-item--done">
+          <span class="pw-step-node" aria-hidden="true">05</span>
           <div class="pw-step-title">Dev handoff</div>
           <p class="pw-step-desc">Shipped <code>tokens.json</code>, 100% dev adoption.</p>
-        </div>
-      </div>
+        </li>
+      </ol>
 
       <!-- 3-TIER TOKEN CARDS -->
-      <div class="pw-tier-grid">
+      <div class="pw-tier-grid" id="pw-tier-grid">
         <article class="pw-tier-card">
           <span class="rf-pill-tag"><span class="rf-pill-chip">Tier 01</span> Primitives</span>
           <h3 class="pw-tier-title">Raw scale values</h3>
           <p class="pw-tier-desc">Objective color &amp; spacing scales. Never referenced directly in components.</p>
-          <div class="pw-token-inset">
-            <div class="pw-token-chip"><span class="pw-token-left"><span class="pw-token-dot" style="background:#CAF476;"></span><span>color.lime.400</span></span><span class="pw-token-val">#CAF476</span></div>
-            <div class="pw-token-chip"><span class="pw-token-left"><span class="pw-token-dot" style="background:#132219;"></span><span>color.forest.950</span></span><span class="pw-token-val">#132219</span></div>
-            <div class="pw-token-chip"><span class="pw-token-left"><span class="pw-token-dot" style="background:#F9FAF8;"></span><span>color.neutral.50</span></span><span class="pw-token-val">#F9FAF8</span></div>
-          </div>
+          <ul class="pw-token-inset">
+            <li class="pw-token-chip" data-chain="lime" tabindex="0" aria-label="color.lime.400, hex CAF476 — traced through all three tiers below"><span class="pw-token-left"><span class="pw-token-dot" style="background:#CAF476;"></span><span>color.lime.400</span></span><span class="pw-token-val">#CAF476</span></li>
+            <li class="pw-token-chip" tabindex="0"><span class="pw-token-left"><span class="pw-token-dot" style="background:#132219;"></span><span>color.forest.950</span></span><span class="pw-token-val">#132219</span></li>
+            <li class="pw-token-chip" tabindex="0"><span class="pw-token-left"><span class="pw-token-dot" style="background:#F9FAF8;"></span><span>color.neutral.50</span></span><span class="pw-token-val">#F9FAF8</span></li>
+          </ul>
+          <p class="pw-tier-foot"><span class="pw-tier-foot-dot" aria-hidden="true"></span>Scale only — no meaning</p>
         </article>
 
         <article class="pw-tier-card">
           <span class="rf-pill-tag"><span class="rf-pill-chip">Tier 02</span> Semantic</span>
           <h3 class="pw-tier-title">Context &amp; UI intent</h3>
           <p class="pw-tier-desc">Role aliases enable light/dark theme swaps without touching component code.</p>
-          <div class="pw-token-inset">
-            <div class="pw-token-chip"><span class="pw-token-left"><span class="pw-token-dot" style="background:#CAF476;"></span><span>action.primary</span></span><span class="pw-token-val">← lime.400</span></div>
-            <div class="pw-token-chip"><span class="pw-token-left"><span class="pw-token-dot" style="background:#132219;"></span><span>text.primary</span></span><span class="pw-token-val">← forest.950</span></div>
-            <div class="pw-token-chip"><span class="pw-token-left"><span class="pw-token-dot" style="background:#F9FAF8;"></span><span>surface.canvas</span></span><span class="pw-token-val">← neutral.50</span></div>
-          </div>
+          <ul class="pw-token-inset">
+            <li class="pw-token-chip" data-chain="lime" tabindex="0" aria-label="action.primary, alias for lime.400 — traced through all three tiers"><span class="pw-token-left"><span class="pw-token-dot" style="background:#CAF476;"></span><span>action.primary</span></span><span class="pw-token-val">← lime.400</span></li>
+            <li class="pw-token-chip" tabindex="0"><span class="pw-token-left"><span class="pw-token-dot" style="background:#132219;"></span><span>text.primary</span></span><span class="pw-token-val">← forest.950</span></li>
+            <li class="pw-token-chip" tabindex="0"><span class="pw-token-left"><span class="pw-token-dot" style="background:#F9FAF8;"></span><span>surface.canvas</span></span><span class="pw-token-val">← neutral.50</span></li>
+          </ul>
+          <p class="pw-tier-foot"><span class="pw-tier-foot-dot" aria-hidden="true"></span>Meaning only — no hex</p>
         </article>
 
         <article class="pw-tier-card">
           <span class="rf-pill-tag"><span class="rf-pill-chip">Tier 03</span> Component</span>
           <h3 class="pw-tier-title">Scoped UI contracts</h3>
           <p class="pw-tier-desc">Full component keys mapped strictly to semantic aliases for safe overrides.</p>
-          <div class="pw-token-inset">
-            <div class="pw-token-chip"><span class="pw-token-left"><span class="pw-token-dot" style="background:#CAF476;"></span><span>button.primary.bg</span></span><span class="pw-token-val">← action</span></div>
-            <div class="pw-token-chip"><span class="pw-token-left"><span class="pw-token-dot" style="background:#132219;"></span><span>button.primary.text</span></span><span class="pw-token-val">← text</span></div>
-            <div class="pw-token-chip"><span class="pw-token-left"><span class="pw-token-dot" style="background:#F9FAF8;"></span><span>card.surface</span></span><span class="pw-token-val">← surface</span></div>
-          </div>
+          <ul class="pw-token-inset">
+            <li class="pw-token-chip" data-chain="lime" tabindex="0" aria-label="button.primary.bg, mapped to action.primary — traced through all three tiers"><span class="pw-token-left"><span class="pw-token-dot" style="background:#CAF476;"></span><span>button.primary.bg</span></span><span class="pw-token-val">← action.primary</span></li>
+            <li class="pw-token-chip" tabindex="0"><span class="pw-token-left"><span class="pw-token-dot" style="background:#132219;"></span><span>button.primary.text</span></span><span class="pw-token-val">← text.primary</span></li>
+            <li class="pw-token-chip" tabindex="0"><span class="pw-token-left"><span class="pw-token-dot" style="background:#F9FAF8;"></span><span>card.surface</span></span><span class="pw-token-val">← surface.canvas</span></li>
+          </ul>
+          <p class="pw-tier-foot"><span class="pw-tier-foot-dot" aria-hidden="true"></span>Contract only — safe to override</p>
         </article>
       </div>
+      <p class="pw-tier-hint"><strong>Trace one value:</strong> hover or tab to a highlighted token to follow <code>color.lime.400</code> through all three tiers.</p>
     </section>
 
     <!-- 03&ensp;FOUNDATIONS: COLOUR, TYPE, SPACING & DTCG JSON -->
-    <section class="rf-section">
+    <section class="rf-section" data-rf-carousel>
       <div class="rf-section-head">
         <div>
           <div class="rf-kicker">Foundations &amp; W3C DTCG Spec</div>
@@ -350,7 +362,15 @@
       </div>
 
       <!-- PRIMITIVE RAMPS -->
-      <div class="pw-palette-grid">
+      <div class="rf-carousel-bar pw-slider-bar">
+        <span class="rf-carousel-count" data-carousel-count>01 / 06</span>
+        <div class="rf-carousel-btns">
+          <button class="rf-carousel-btn" type="button" data-carousel-prev aria-label="Previous palette group"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <button class="rf-carousel-btn" type="button" data-carousel-next aria-label="Next palette group"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+        </div>
+      </div>
+
+      <div class="pw-palette-grid pw-slider-track" data-carousel-track>
         <div class="pw-swatch-card">
           <div class="pw-swatch-head">
             <span class="pw-swatch-group">color.lime</span>
@@ -719,13 +739,12 @@
         </div>
         <div class="rf-actions">
           <a href="mailto:designantonyui@gmail.com?subject=Senior%20Product%20Designer%20role%20%E2%80%94%20%5Bcompany%5D%20(via%20antonyui.com)" class="rf-btn-primary">Email me</a>
-          <a href="../assets/Anton-Bozhatarnyk-CV.pdf" class="rf-btn-soft" download="Anton-Bozhatarnyk-CV.pdf">Download CV</a>
+          <a href="../assets/Anton-Bozhatarnyk-CV.pdf?v=20261229" class="rf-btn-soft" download="Anton-Bozhatarnyk-CV.pdf">Download CV</a>
           <a href="https://www.linkedin.com/in/antonbozhatarnyk/" class="rf-btn-soft" target="_blank" rel="noopener">LinkedIn</a>
         </div>
         <div class="rf-cta-foot">
-          <span>Poznań, Poland (CET)</span>
-          <span>Remote across EU</span>
-          <span>EU work authorized</span>
+          <span>Poland</span>
+          <span>Remote EU</span>
         </div>
       </div>
     </section>
@@ -761,6 +780,22 @@
       var panel = document.querySelector('[data-pw-panel="' + id + '"]');
       if (panel) panel.classList.add('active');
     });
+  });
+})();
+
+// 3-tier architecture: hovering/focusing any lime-chain token highlights
+// the whole inheritance path (primitive → semantic alias → component key).
+(function () {
+  var grid = document.getElementById('pw-tier-grid');
+  if (!grid) return;
+  var chain = grid.querySelectorAll('[data-chain="lime"]');
+  function on() { grid.classList.add('chain-live'); }
+  function off() { grid.classList.remove('chain-live'); }
+  chain.forEach(function (chip) {
+    chip.addEventListener('mouseenter', on);
+    chip.addEventListener('mouseleave', off);
+    chip.addEventListener('focus', on);
+    chip.addEventListener('blur', off);
   });
 })();
 </script>

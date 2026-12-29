@@ -140,15 +140,25 @@
 
 /* ── ROLE CALLOUT ───────────────────────────────────────────────────────── */
 .pw-role-box {
-  background: var(--surface);
+  /* Same soft blue wash from the left as Cashier's .yb-stage cards. */
+  background-color: var(--surface);
+  background-image:
+    radial-gradient(66% 92% at 6% 4%, rgba(0, 110, 255, 0.085) 0%, rgba(96, 165, 250, 0.028) 48%, transparent 76%),
+    radial-gradient(54% 78% at 74% 58%, rgba(0, 110, 255, 0.055) 0%, rgba(96, 165, 250, 0.015) 50%, transparent 78%);
   border: 1px solid var(--border);
   border-radius: var(--r-card);
   padding: 24px 28px;
   display: grid;
-  grid-template-columns: 220px 1fr;
-  gap: 24px;
+  grid-template-columns: 1fr;
+  gap: 10px;
   align-items: start;
   margin-bottom: 20px;
+}
+
+[data-theme="dark"] .pw-role-box {
+  background-image:
+    radial-gradient(66% 92% at 6% 4%, rgba(59, 130, 246, 0.16) 0%, rgba(96, 165, 250, 0.045) 48%, transparent 78%),
+    radial-gradient(54% 78% at 74% 58%, rgba(59, 130, 246, 0.11) 0%, rgba(96, 165, 250, 0.03) 50%, transparent 78%);
 }
 
 .pw-role-label {
@@ -175,6 +185,7 @@
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 20px;
   padding: 6px 0 32px;
+  list-style: none;
 }
 
 .pw-step-item {
@@ -190,7 +201,7 @@
   position: absolute;
   top: 14px;
   left: 36px;
-  right: -12px;
+  right: -20px;
   height: 1px;
   background: var(--border);
   z-index: 0;
@@ -209,12 +220,20 @@
   font-family: var(--mono);
   font-size: 11px;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   color: var(--orange);
   margin-bottom: 4px;
 }
 
 [data-theme="dark"] .pw-step-node {
   border-color: rgba(96, 165, 250, 0.34);
+}
+
+/* Final step = shipped: filled node, inverted from the page theme. */
+.pw-step-item--done .pw-step-node {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
 }
 
 .pw-step-title {
@@ -231,7 +250,11 @@
 }
 
 /* ── 3-TIER TOKEN CARDS ─────────────────────────────────────────────────── */
+/* Flat cards: no nested inset panel. Token rows are hairline-divided and
+   bleed edge-to-edge; the lime chain (color.lime.400 → action.primary →
+   button.primary.bg) is the one highlighted path through all three tiers. */
 .pw-tier-grid {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
@@ -241,7 +264,7 @@
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--r-card);
-  padding: 24px 22px 22px;
+  padding: 26px 26px 0;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -267,13 +290,10 @@
 }
 
 .pw-token-inset {
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-radius: calc(var(--r-card) - 8px);
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
+  list-style: none;
+  margin: 6px -26px 0;
+  padding: 10px 26px 6px;
+  border-top: 1px solid var(--border);
   margin-top: auto;
 }
 
@@ -282,12 +302,83 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 8px 11px;
-  border-radius: 9px;
-  background: var(--surface);
-  border: 1px solid var(--border);
+  padding: 13px 10px;
+  margin: 0 -10px;
+  border-bottom: 1px solid var(--border);
+  border-radius: 8px;
   font-family: var(--mono);
   font-size: 11.5px;
+  transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.pw-token-chip:last-child {
+  border-bottom: 0;
+}
+.pw-token-chip:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 1px;
+}
+
+/* Highlighted inheritance chain (priWatt Electric Lime). */
+.pw-token-chip[data-chain="lime"] {
+  background: #f3f9e6;
+  box-shadow: inset 0 0 0 1px #d9eab8;
+}
+.pw-token-chip[data-chain="lime"] .pw-token-val {
+  color: #40513f;
+}
+.pw-tier-grid.chain-live .pw-token-chip[data-chain="lime"] {
+  background: #e9f4d2;
+  box-shadow: inset 0 0 0 1px #cfe3a1;
+}
+[data-theme="dark"] .pw-token-chip[data-chain="lime"] {
+  background: rgba(202, 244, 118, 0.13);
+  box-shadow: inset 0 0 0 1px rgba(202, 244, 118, 0.32);
+}
+[data-theme="dark"] .pw-token-chip[data-chain="lime"] .pw-token-val {
+  color: #d9eab8;
+}
+[data-theme="dark"] .pw-tier-grid.chain-live .pw-token-chip[data-chain="lime"] {
+  background: rgba(202, 244, 118, 0.2);
+  box-shadow: inset 0 0 0 1px rgba(202, 244, 118, 0.45);
+}
+
+.pw-tier-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 -26px;
+  padding: 15px 26px 19px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--faint);
+}
+.pw-tier-foot-dot {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #84b93f;
+}
+[data-theme="dark"] .pw-tier-foot-dot {
+  background: #a3d97a;
+}
+[data-theme="dark"] .pw-token-dot {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.pw-tier-hint {
+  margin-top: 14px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--faint);
+}
+.pw-tier-hint strong {
+  color: var(--muted);
+  font-weight: 600;
+}
+.pw-tier-hint code {
+  font-family: var(--mono);
+  font-size: 0.92em;
 }
 
 .pw-token-left {
@@ -314,8 +405,9 @@
 }
 
 .pw-token-val {
-  color: var(--faint);
+  color: var(--muted);
   font-size: 11px;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
@@ -790,6 +882,7 @@
     grid-template-columns: 1fr;
     gap: 14px;
   }
+
   .pw-credits-grid,
   .pw-bp-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -873,5 +966,72 @@
   }
   .pw-next-card {
     padding: 22px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pw-token-chip {
+    transition: none;
+  }
+}
+
+/* ── MOBILE SLIDERS: problem cards + palette cards ──────────────────────── */
+/* Reuses the site carousel JS ([data-rf-carousel] in app.js). Desktop keeps
+   the grids above; <=1023px the tracks become horizontal snap sliders with
+   a peek of the next card. Controls hide <=640px (touch swipe only, same
+   rule as the homepage carousels). Buttons use the blue design-system
+   border token, not the gray stock carousel border. */
+.pw-slider-bar {
+  display: none;
+}
+.pw-slider-bar .rf-carousel-btn {
+  border-color: var(--border-card-hover);
+}
+.pw-slider-bar .rf-carousel-btn:hover:not(:disabled) {
+  background: var(--orange-soft);
+  border-color: rgba(0, 110, 255, 0.35);
+}
+[data-theme="dark"] .pw-slider-bar .rf-carousel-btn:hover:not(:disabled) {
+  background: rgba(92, 163, 255, 0.16);
+  border-color: rgba(96, 165, 250, 0.4);
+}
+
+@media (max-width: 1023px) {
+  .pw-slider-bar {
+    display: flex;
+    margin-bottom: 14px;
+  }
+  .pw-slider-track {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .pw-slider-track::-webkit-scrollbar {
+    display: none;
+  }
+  .pw-slider-track > * {
+    flex: 0 0 min(320px, 85vw);
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 640px) {
+  .pw-slider-bar {
+    display: none;
+  }
+  .pw-slider-track {
+    scroll-behavior: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pw-slider-track {
+    scroll-behavior: auto;
   }
 }
