@@ -91,7 +91,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/refresh-preview.css?v=84">
-<link rel="stylesheet" href="../assets/css/priwatt-refresh.css?v=21">
+<link rel="stylesheet" href="../assets/css/priwatt-refresh.css?v=27">
 <script src="../assets/js/app.js?v=6.2"></script>
 <script src="../assets/js/rail-backdrop.js?v=2" defer></script>
 </head>
@@ -271,87 +271,7 @@
       </div>
     </section>
 
-    <!-- 02&ensp;PROCESS & 3-TIER TOKEN ARCHITECTURE -->
-    <section class="rf-section" id="architecture">
-      <div class="rf-section-head">
-        <div>
-          <div class="rf-kicker">Architecture</div>
-          <h2 class="rf-section-title">From brand audit to a 3-tier token contract</h2>
-        </div>
-        <p class="rf-section-lead">Values flow strictly in one direction: raw primitives into semantic UI roles, then into scoped component tokens. Zero hardcoded hex values in components.</p>
-      </div>
-
-      <!-- 5-STEP PROCESS TIMELINE -->
-      <ol class="pw-process-timeline">
-        <li class="pw-step-item">
-          <span class="pw-step-node" aria-hidden="true">01</span>
-          <div class="pw-step-title">Brand audit</div>
-          <p class="pw-step-desc">Mapped swatches, type &amp; WCAG contrast gaps.</p>
-        </li>
-        <li class="pw-step-item">
-          <span class="pw-step-node" aria-hidden="true">02</span>
-          <div class="pw-step-title">Token schema</div>
-          <p class="pw-step-desc">3-tier W3C DTCG dot-notation naming rules.</p>
-        </li>
-        <li class="pw-step-item">
-          <span class="pw-step-node" aria-hidden="true">03</span>
-          <div class="pw-step-title">Token Studio</div>
-          <p class="pw-step-desc">Color, type &amp; spacing synced to JSON.</p>
-        </li>
-        <li class="pw-step-item">
-          <span class="pw-step-node" aria-hidden="true">04</span>
-          <div class="pw-step-title">Component library</div>
-          <p class="pw-step-desc">Figma components wired only to semantic tokens.</p>
-        </li>
-        <li class="pw-step-item pw-step-item--done">
-          <span class="pw-step-node" aria-hidden="true">05</span>
-          <div class="pw-step-title">Dev handoff</div>
-          <p class="pw-step-desc">Shipped <code>tokens.json</code>, 100% dev adoption.</p>
-        </li>
-      </ol>
-
-      <!-- 3-TIER TOKEN CARDS -->
-      <div class="pw-tier-grid" id="pw-tier-grid">
-        <article class="pw-tier-card">
-          <span class="rf-pill-tag"><span class="rf-pill-chip">Tier 01</span> Primitives</span>
-          <h3 class="pw-tier-title">Raw scale values</h3>
-          <p class="pw-tier-desc">Objective color &amp; spacing scales. Never referenced directly in components.</p>
-          <ul class="pw-token-inset">
-            <li class="pw-token-chip" data-chain="lime" tabindex="0" aria-label="color.lime.400, hex CAF476 — traced through all three tiers below"><span class="pw-token-left"><span class="pw-token-dot" style="background:#CAF476;"></span><span>color.lime.400</span></span><span class="pw-token-val">#CAF476</span></li>
-            <li class="pw-token-chip" tabindex="0"><span class="pw-token-left"><span class="pw-token-dot" style="background:#132219;"></span><span>color.forest.950</span></span><span class="pw-token-val">#132219</span></li>
-            <li class="pw-token-chip" tabindex="0"><span class="pw-token-left"><span class="pw-token-dot" style="background:#F9FAF8;"></span><span>color.neutral.50</span></span><span class="pw-token-val">#F9FAF8</span></li>
-          </ul>
-          <p class="pw-tier-foot"><span class="pw-tier-foot-dot" aria-hidden="true"></span>Scale only — no meaning</p>
-        </article>
-
-        <article class="pw-tier-card">
-          <span class="rf-pill-tag"><span class="rf-pill-chip">Tier 02</span> Semantic</span>
-          <h3 class="pw-tier-title">Context &amp; UI intent</h3>
-          <p class="pw-tier-desc">Role aliases enable light/dark theme swaps without touching component code.</p>
-          <ul class="pw-token-inset">
-            <li class="pw-token-chip" data-chain="lime" tabindex="0" aria-label="action.primary, alias for lime.400 — traced through all three tiers"><span class="pw-token-left"><span class="pw-token-dot" style="background:#CAF476;"></span><span>action.primary</span></span><span class="pw-token-val">← lime.400</span></li>
-            <li class="pw-token-chip" tabindex="0"><span class="pw-token-left"><span class="pw-token-dot" style="background:#132219;"></span><span>text.primary</span></span><span class="pw-token-val">← forest.950</span></li>
-            <li class="pw-token-chip" tabindex="0"><span class="pw-token-left"><span class="pw-token-dot" style="background:#F9FAF8;"></span><span>surface.canvas</span></span><span class="pw-token-val">← neutral.50</span></li>
-          </ul>
-          <p class="pw-tier-foot"><span class="pw-tier-foot-dot" aria-hidden="true"></span>Meaning only — no hex</p>
-        </article>
-
-        <article class="pw-tier-card">
-          <span class="rf-pill-tag"><span class="rf-pill-chip">Tier 03</span> Component</span>
-          <h3 class="pw-tier-title">Scoped UI contracts</h3>
-          <p class="pw-tier-desc">Full component keys mapped strictly to semantic aliases for safe overrides.</p>
-          <ul class="pw-token-inset">
-            <li class="pw-token-chip" data-chain="lime" tabindex="0" aria-label="button.primary.bg, mapped to action.primary — traced through all three tiers"><span class="pw-token-left"><span class="pw-token-dot" style="background:#CAF476;"></span><span>button.primary.bg</span></span><span class="pw-token-val">← action.primary</span></li>
-            <li class="pw-token-chip" tabindex="0"><span class="pw-token-left"><span class="pw-token-dot" style="background:#132219;"></span><span>button.primary.text</span></span><span class="pw-token-val">← text.primary</span></li>
-            <li class="pw-token-chip" tabindex="0"><span class="pw-token-left"><span class="pw-token-dot" style="background:#F9FAF8;"></span><span>card.surface</span></span><span class="pw-token-val">← surface.canvas</span></li>
-          </ul>
-          <p class="pw-tier-foot"><span class="pw-tier-foot-dot" aria-hidden="true"></span>Contract only — safe to override</p>
-        </article>
-      </div>
-      <p class="pw-tier-hint"><strong>Trace one value:</strong> hover or tab to a highlighted token to follow <code>color.lime.400</code> through all three tiers.</p>
-    </section>
-
-    <!-- 03&ensp;FOUNDATIONS: COLOUR, TYPE, SPACING & DTCG JSON -->
+    <!-- 02&ensp;FOUNDATIONS: COLOUR, TYPE, SPACING & DTCG JSON -->
     <section class="rf-section" data-rf-carousel>
       <div class="rf-section-head">
         <div>
@@ -626,14 +546,6 @@
 
       <!-- DELIVERABLE 1: PV CONFIGURATOR -->
       <div class="pw-deliverable">
-        <div class="pw-deliverable-head">
-          <div>
-            <span class="rf-pill-tag"><span class="rf-pill-chip">01 / 02</span> Core Product</span>
-            <h3 class="pw-deliverable-title">Advanced PV System Configurator</h3>
-          </div>
-          <p class="pw-deliverable-desc">Solar sizing requires electrical and geospatial math most homeowners don't know. I designed a guided real-time configurator that hides technical complexity behind clear steps, validating roof mounting, wattage, storage, and annual euro/CO₂ savings in minutes.</p>
-        </div>
-
         <div class="pw-media-stack">
           <div class="pw-media-frame" style="aspect-ratio:16/9;">
             <img width="1920" height="1080" loading="lazy" decoding="async"
@@ -675,11 +587,8 @@
       <!-- DELIVERABLE 2: FRAMER MARKETING HUB -->
       <div class="pw-deliverable">
         <div class="pw-deliverable-head">
-          <div>
-            <span class="rf-pill-tag"><span class="rf-pill-chip">02 / 02</span> No-Code Scale</span>
-            <h3 class="pw-deliverable-title">Framer Marketing Hub</h3>
-          </div>
-          <p class="pw-deliverable-desc">Seasonal campaigns (Black Friday, product launches) previously blocked engineering every time. I built a token-backed Framer Marketing Hub of modular sections that marketing can assemble and publish independently with zero dev tickets.</p>
+          <h3 class="pw-deliverable-title">Framer Marketing Hub</h3>
+          <p class="pw-deliverable-desc">Token-backed modular Framer sections enabling marketing to launch campaigns with zero dev tickets.</p>
         </div>
 
         <div class="pw-media-stack">
@@ -780,22 +689,6 @@
       var panel = document.querySelector('[data-pw-panel="' + id + '"]');
       if (panel) panel.classList.add('active');
     });
-  });
-})();
-
-// 3-tier architecture: hovering/focusing any lime-chain token highlights
-// the whole inheritance path (primitive → semantic alias → component key).
-(function () {
-  var grid = document.getElementById('pw-tier-grid');
-  if (!grid) return;
-  var chain = grid.querySelectorAll('[data-chain="lime"]');
-  function on() { grid.classList.add('chain-live'); }
-  function off() { grid.classList.remove('chain-live'); }
-  chain.forEach(function (chip) {
-    chip.addEventListener('mouseenter', on);
-    chip.addEventListener('mouseleave', off);
-    chip.addEventListener('focus', on);
-    chip.addEventListener('blur', off);
   });
 })();
 </script>
