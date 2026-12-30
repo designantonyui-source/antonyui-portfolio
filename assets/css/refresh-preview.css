@@ -2479,8 +2479,7 @@ body.page-refresh {
 .rf-post-card,
 .rf-about-spec,
 .rf-portrait-card,
-.rf-work-featured,
-.rf-nda-teaser {
+.rf-work-featured {
   background: transparent;
   border: none;
   box-shadow: inset 0 0 0 1px var(--border);
@@ -2490,86 +2489,9 @@ body.page-refresh {
 .rf-metric-card:hover,
 .rf-exp-card:hover,
 .rf-work-featured:hover,
-.rf-post-card:hover,
-.rf-nda-teaser:hover {
+.rf-post-card:hover {
   background: transparent;
   box-shadow: inset 0 0 0 1px var(--border-card-hover);
-}
-
-.rf-nda-teaser {
-  background: #ffffff;
-  border-radius: 24px;
-  padding: 24px 32px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  transition: box-shadow 0.2s ease, background-color 0.2s ease;
-}
-
-[data-theme="dark"] .rf-nda-teaser {
-  background: rgba(24, 24, 27, 0.6);
-}
-
-.rf-nda-teaser:hover {
-  background: #ffffff;
-}
-
-[data-theme="dark"] .rf-nda-teaser:hover {
-  background: rgba(24, 24, 27, 0.6);
-}
-
-.rf-nda-teaser-copy {
-  min-width: 0;
-  flex: 1;
-}
-
-.rf-nda-teaser-meta {
-  padding: 0;
-  border-radius: 0;
-  background: transparent;
-  font-family: var(--mono);
-  font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  color: var(--muted);
-  margin-bottom: 12px;
-}
-
-.rf-nda-lock {
-  color: var(--faint);
-  flex-shrink: 0;
-}
-
-.rf-nda-teaser-title {
-  font-size: clamp(18px, 1.5vw, 20px);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.3;
-  color: var(--text);
-  margin: 0;
-}
-
-.rf-nda-teaser-desc {
-  margin: 6px 0 0;
-  font-size: 14px;
-  line-height: 1.55;
-  color: var(--muted);
-  max-width: 66ch;
-}
-
-.rf-nda-teaser-cta {
-  flex-shrink: 0;
-  white-space: nowrap;
-}
-
-@media (max-width: 1024px) {
-  .rf-nda-teaser {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 18px;
-    padding: 24px;
-  }
 }
 
 /* Clean pill chips for Bento & Principles */
