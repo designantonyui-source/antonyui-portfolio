@@ -7348,10 +7348,6 @@ body.page-refresh {
   gap: 10px;
 }
 
-.rf-profile-card-head .rf-p-kicker {
-  margin-bottom: 0;
-}
-
 .rf-profile-card-title {
   margin: 0;
   font-size: clamp(19px, 1.55vw, 22px);
